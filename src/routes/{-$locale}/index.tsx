@@ -108,7 +108,7 @@ function LocaleIndex() {
   }, []);
 
   const recentGuides = useMemo(() => {
-    const ids = ["g-001", "g-002"];
+    const ids = [""];
     return ids
       .map((id) => guides.find((g) => g.id === id))
       .filter((g): g is NonNullable<typeof g> => Boolean(g));
