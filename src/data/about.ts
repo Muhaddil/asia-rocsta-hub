@@ -127,8 +127,8 @@ export const aboutSections: AboutSection[] = [
           dialog: {
             title: { es: "Período de producción", en: "Production period" },
             body: {
-              es: "El Rocsta se fabricó durante 7 años. El modelo fue actualizado mecánicamente en 1993-1994 (introducción del motor RF y dirección asistida opcional) y 1995-1996 (mejoras de equipamiento).\n\nLa crisis financiera asiática de 1997 golpeó duramente a Asia Motors, con la caída de la demanda de exportación y la devaluación del won. La producción cesó en 1997 y la marca fue absorbida por KIA en 1999.",
-              en: "The Rocsta was manufactured for 7 years. The model was mechanically updated in 1993-1994 (introduction of the RF engine and optional power steering) and 1995-1996 (equipment upgrades).\n\nThe 1997 Asian financial crisis hit Asia Motors hard, with falling export demand and won devaluation. Production ceased in 1997 and the brand was absorbed by KIA in 1999.",
+              es: "El Rocsta se fabricó durante 7 años. El modelo fue actualizado mecánicamente en 1993-1994 (dirección asistida opcional y mejoras mecánicas) y 1995-1996 (mejoras de equipamiento).\n\nLa crisis financiera asiática de 1997 golpeó duramente a Asia Motors, con la caída de la demanda de exportación y la devaluación del won. La producción cesó en 1997 y la marca fue absorbida por KIA en 1999.",
+              en: "The Rocsta was manufactured for 7 years. The model was mechanically updated in 1993-1994 (optional power steering and mechanical upgrades) and 1995-1996 (equipment upgrades).\n\nThe 1997 Asian financial crisis hit Asia Motors hard, with falling export demand and won devaluation. Production ceased in 1997 and the brand was absorbed by KIA in 1999.",
             },
           },
         },
@@ -571,11 +571,11 @@ export const aboutSections: AboutSection[] = [
     title: { es: "Tren motriz — corazón Mazda", en: "Powertrain — Mazda heart" },
     intro: {
       es:
-        "Asia Motors recurrió a Mazda bajo licencia para las tres opciones de motor. Todas se asocian a " +
+        "Asia Motors recurrió a Mazda bajo licencia para las dos opciones de motor. Todas se asocian a " +
         "una caja manual de 5 velocidades y a una tracción total conectable (part-time 4WD) sin diferencial " +
         "central: en asfalto seco hay que circular en 2WD para no dañar la transmisión.",
       en:
-        "Asia Motors relied on Mazda under licence for all three engine options. All use a 5-speed manual " +
+        "Asia Motors relied on Mazda under licence for both engine options. All use a 5-speed manual " +
         "gearbox and a part-time 4WD system without a centre differential: on dry tarmac you must drive " +
         "in 2WD to avoid damaging the transmission.",
     },
@@ -592,8 +592,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Cilindrada", en: "Displacement" },
                 body: {
-                  es: "El Mazda F8 tiene una cilindrada exacta de 1.789 cc, con un diámetro de 86 mm y una carrera de 77 mm.\n\nEs un motor de 4 cilindros en línea con configuración longitudinal, diseñado originalmente para el Mazda B-Series (pick-up) y el Mazda Familia / 323.\n\nCompáralo con motores de la misma época: el R2 diésel tiene 2.184 cc, el RF sobrealimentado tiene 2.184 cc con turbo, y el Mitsubishi 4D56 (competidor) tiene 2.477 cc.",
-                  en: "The Mazda F8 has an exact displacement of 1,789 cc, with a bore of 86 mm and stroke of 77 mm.\n\nIt's a 4-cylinder inline engine with longitudinal layout, originally designed for the Mazda B-Series (pick-up) and the Mazda Familia / 323.\n\nCompare to engines of the same era: the R2 diesel has 2,184 cc, the RF turbo has 2,184 cc with turbo, and the Mitsubishi 4D56 (competitor) has 2,477 cc.",
+                  es: "El Mazda F8 tiene una cilindrada exacta de 1.789 cc, con un diámetro de 86 mm y una carrera de 77 mm.\n\nEs un motor de 4 cilindros en línea con configuración longitudinal, diseñado originalmente para el Mazda B-Series (pick-up) y el Mazda Familia / 323.\n\nCompáralo con motores de la misma época: el R2 diésel tiene 2.184 cc y el Mitsubishi 4D56 (competidor) tiene 2.477 cc.",
+                  en: "The Mazda F8 has an exact displacement of 1,789 cc, with a bore of 86 mm and stroke of 77 mm.\n\nIt's a 4-cylinder inline engine with longitudinal layout, originally designed for the Mazda B-Series (pick-up) and the Mazda Familia / 323.\n\nCompare to engines of the same era: the R2 diesel has 2,184 cc and the Mitsubishi 4D56 (competitor) has 2,477 cc.",
                 },
               },
             },
@@ -609,8 +609,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Bore × carrera", en: "Bore × stroke" },
                 body: {
-                  es: "El motor F8 es ligeramente «cuadrado» (diámetro mayor que carrera): 86 mm de diámetro por 77 mm de carrera. Esto favorece la potencia a altas revoluciones frente al par a bajas vueltas.\n\nRelación diámetro/carrera: 1,12 (sobrecuadrado).\n\nPara referencia:\n• Mazda R2: 86 × 94 mm (subcuadrado, más par)\n• RF turbodiésel: 86 × 94 mm (subcuadrado)\n\nUn motor sobrecuadrado como el F8 puede revolucionar más libremente pero genera menos par a bajo régimen, lo que no es ideal para off-road puro pero sí para conducción mixta.",
-                  en: "The F8 engine is slightly 'oversquare' (bore larger than stroke): 86 mm bore by 77 mm stroke. This favors high-RPM power over low-end torque.\n\nBore/stroke ratio: 1.12 (oversquare).\n\nFor reference:\n• Mazda R2: 86 × 94 mm (undersquare, more torque)\n• RF turbodiesel: 86 × 94 mm (undersquare)\n\nAn oversquare engine like the F8 can rev more freely but generates less low-end torque, which is not ideal for pure off-road but works well for mixed driving.",
+                  es: "El motor F8 es ligeramente «cuadrado» (diámetro mayor que carrera): 86 mm de diámetro por 77 mm de carrera. Esto favorece la potencia a altas revoluciones frente al par a bajas vueltas.\n\nRelación diámetro/carrera: 1,12 (sobrecuadrado).\n\nPara referencia:\n• Mazda R2: 86 × 94 mm (subcuadrado, más par)\n\nUn motor sobrecuadrado como el F8 puede revolucionar más libremente pero genera menos par a bajo régimen, lo que no es ideal para off-road puro pero sí para conducción mixta.",
+                  en: "The F8 engine is slightly 'oversquare' (bore larger than stroke): 86 mm bore by 77 mm stroke. This favors high-RPM power over low-end torque.\n\nBore/stroke ratio: 1.12 (oversquare).\n\nFor reference:\n• Mazda R2: 86 × 94 mm (undersquare, more torque)\n\nAn oversquare engine like the F8 can rev more freely but generates less low-end torque, which is not ideal for pure off-road but works well for mixed driving.",
                 },
               },
             },
@@ -626,8 +626,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Distribución", en: "Valvetrain" },
                 body: {
-                  es: "El F8 usa un sistema SOHC (Single Overhead Camshaft) con 8 válvulas (2 por cilindro). Un solo árbol de levas en la culata acciona tanto válvulas de admisión como de escape.\n\nLa transmisión de la distribución es por correa dentada (no cadena).\n\nIntervalo de cambio recomendado: cada 60.000-80.000 km o 4-5 años.\n\n⚠️ Una rotura de la correa de distribución causa daños graves en el motor (válvulas dobladas, pistones dañados). Es el mantenimiento preventivo más crítico del motor F8.",
-                  en: "The F8 uses a SOHC (Single Overhead Camshaft) system with 8 valves (2 per cylinder). A single camshaft in the head actuates both intake and exhaust valves.\n\nThe timing drive uses a toothed belt (not a chain).\n\nRecommended replacement interval: every 60,000-80,000 km or 4-5 years.\n\n⚠️ Timing belt failure causes severe engine damage (bent valves, damaged pistons). This is the single most critical maintenance item on the F8 engine.",
+                  es: "El F8 usa un sistema SOHC (Single Overhead Camshaft) con 8 válvulas (2 por cilindro). Un solo árbol de levas en la culata acciona tanto válvulas de admisión como de escape.\n\nLa transmisión de la distribución es por correa dentada (no cadena).\n\nCorrea: 104 dientes × 25 mm (OEM K905-12-205).\n\nIntervalo: 80.000 km o 5 años como mantenimiento preventivo; la familia Mazda 626/F8 admite hasta ~90.000–100.000 km según mercado, pero en un motor viejo no conviene apurarlo.\n\n✅ En la versión 8V del Rocsta es un motor no interferente: si la correa se rompe, el motor se para pero normalmente no dobla válvulas. Aun así, es el mantenimiento preventivo más crítico del F8 y no conviene retrasarlo.",
+                  en: "The F8 uses a SOHC (Single Overhead Camshaft) system with 8 valves (2 per cylinder). A single camshaft in the head actuates both intake and exhaust valves.\n\nThe timing drive uses a toothed belt (not a chain).\n\nBelt: 104 teeth × 25 mm (OEM K905-12-205).\n\nInterval: 80,000 km or 5 years as preventive maintenance; the Mazda 626/F8 family allows up to ~90,000–100,000 km depending on market, but on an old engine it is not worth pushing it.\n\n✅ In the 8V version fitted to the Rocsta it is a non-interference engine: if the belt breaks, the engine stops but the valves normally do not bend. Even so, it is the single most critical maintenance item on the F8 and should not be delayed.",
                 },
               },
             },
@@ -742,14 +742,14 @@ export const aboutSections: AboutSection[] = [
             value: { es: "Correa dentada", en: "Toothed belt" },
             info: {
               tooltip: {
-                es: "Correa de distribución — cambiar cada 80.000 km",
-                en: "Timing belt — replace every 80,000 km",
+                es: "Correa de distribución — cambiar cada 80.000 km (preventivo)",
+                en: "Timing belt — replace every 80,000 km (preventive)",
               },
               dialog: {
                 title: { es: "Correa de distribución del F8", en: "F8 timing belt" },
                 body: {
-                  es: "El F8 usa una correa dentada para la distribución. Es un motor interferencia: si la correa se rompe, las válvulas pueden golpear los pistones (menos crítico que en el RF diésel, pero también grave).\n\nIntervalo recomendado de cambio: 80.000 km o 5 años. Al cambiar, se recomienda sustituir también:\n• Bomba de agua (si es accionada por la misma correa).\n• Tensor de correa.\n• Polea loca (si existe).\n\nLa correa es accesible y el cambio puede hacerlo un aficionado con herramientas básicas.",
-                  en: "The F8 uses a toothed timing belt. It is an interference engine: if the belt breaks, valves may hit the pistons (less critical than the RF diesel, but still serious).\n\nRecommended replacement interval: 80,000 km or 5 years. When replacing, also change:\n• Water pump (if belt-driven).\n• Tensioner.\n• Idler pulley (if fitted).\n\nThe belt is accessible and can be replaced by a hobbyist with basic tools.",
+                  es: "El F8 usa una correa dentada para la distribución. En la versión 8V del Rocsta se clasifica como motor **no interferente**: si la correa se rompe, el motor se para pero normalmente las válvulas no golpean los pistones. Aun así, no conviene tentar la suerte: una correa rota deja el coche tirado y puede dañar el tren de válvulas.\n\nCorrea: 104 dientes × 25 mm (OEM K905-12-205).\n\nIntervalo: 80.000 km o 5 años como mantenimiento preventivo; la familia Mazda 626/F8 admite hasta ~90.000–100.000 km según mercado, pero en un motor viejo no conviene apurarlo.\n\nAl cambiar la correa, sustituye también:\n• Bomba de agua (va accionada por la misma correa).\n• Tensor de correa.\n• Polea loca (si existe).\n\nLa correa es accesible y el cambio puede hacerlo un aficionado con herramientas básicas.",
+                  en: "The F8 uses a toothed timing belt. In the 8V version fitted to the Rocsta it is classified as a **non-interference** engine: if the belt breaks, the engine stops but the valves normally do not hit the pistons. Even so, do not gamble: a broken belt leaves you stranded and can damage the valvetrain.\n\nBelt: 104 teeth × 25 mm (OEM K905-12-205).\n\nInterval: 80,000 km or 5 years as preventive maintenance; the Mazda 626/F8 family allows up to ~90,000–100,000 km depending on market, but on an old engine it is not worth pushing it.\n\nWhen replacing the belt, also change:\n• Water pump (it is driven by the same belt).\n• Tensioner.\n• Idler pulley (if fitted).\n\nThe belt is accessible and can be replaced by a hobbyist with basic tools.",
                 },
               },
             },
@@ -833,8 +833,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Depósito de combustible", en: "Fuel tank" },
                 body: {
-                  es: "El depósito de 62 litros es común a todas las variantes y motores. Ofrece una autonomía estimada de:\n• F8 gasolina: ≈ 400-500 km (consumo 11-15 L/100 km).\n• R2 diésel: ≈ 700-850 km (consumo 7-9 L/100 km).\n• RF diésel: ≈ 650-800 km (consumo 7,5-9,5 L/100 km).\n\nEl depósito está situado en la parte trasera inferior, protegido por un soporte de chapa. Es propenso a la corrosión interna si el vehículo ha estado parado mucho tiempo. Se recomienda usar estabilizador de combustible si se almacena.",
-                  en: "The 62-litre tank is common to all variants and engines. It offers an estimated range of:\n• F8 petrol: ≈ 400-500 km (consumption 11-15 L/100 km).\n• R2 diesel: ≈ 700-850 km (consumption 7-9 L/100 km).\n• RF diesel: ≈ 650-800 km (consumption 7.5-9.5 L/100 km).\n\nThe tank is located at the rear underside, protected by a sheet-metal bracket. It is prone to internal corrosion if the vehicle has been parked for a long time. Use fuel stabiliser if storing.",
+                  es: "El depósito de 62 litros es común a todas las variantes y motores. Ofrece una autonomía estimada de:\n• F8 gasolina: ≈ 400-500 km (consumo 11-15 L/100 km).\n• R2 diésel: ≈ 700-850 km (consumo 7-9 L/100 km).\n\nEl depósito está situado en la parte trasera inferior, protegido por un soporte de chapa. Es propenso a la corrosión interna si el vehículo ha estado parado mucho tiempo. Se recomienda usar estabilizador de combustible si se almacena.",
+                  en: "The 62-litre tank is common to all variants and engines. It offers an estimated range of:\n• F8 petrol: ≈ 400-500 km (consumption 11-15 L/100 km).\n• R2 diesel: ≈ 700-850 km (consumption 7-9 L/100 km).\n\nThe tank is located at the rear underside, protected by a sheet-metal bracket. It is prone to internal corrosion if the vehicle has been parked for a long time. Use fuel stabiliser if storing.",
                 },
               },
             },
@@ -867,8 +867,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Cilindrada del R2", en: "R2 displacement" },
                 body: {
-                  es: "El R2 comparte la misma cilindrada que el RF (2.184 cc), pero es un motor más grande físicamente porque usa empujadores OHV en lugar de árbol de levas en cabeza. La cilindrada de 2,2 L es típica de motores diésel japoneses de los 80-90.\n\nComparativa:\n• Mitsubishi 4D56 2.5L: 2.477 cc (más grande).\n• Toyota 2L 2.4L: 2.446 cc (más grande).\n• Nissan TD23 2.3L: 2.289 cc (similar).",
-                  en: "The R2 shares the same displacement as the RF (2,184 cc), but is a physically larger engine due to using OHV pushrods instead of an overhead camshaft. The 2.2 L displacement is typical of 80s-90s Japanese diesel engines.\n\nComparison:\n• Mitsubishi 4D56 2.5L: 2,477 cc (larger).\n• Toyota 2L 2.4L: 2,446 cc (larger).\n• Nissan TD23 2.3L: 2,289 cc (similar).",
+                  es: "El R2 tiene 2.184 cc y deriva del bloque Mazda F2 2.2. Es un diésel de 4 cilindros en línea, con culata de aluminio y distribución OHC de accionamiento directo. La cilindrada de 2,2 L es típica de motores diésel japoneses de los 80-90.\n\nComparativa:\n• Mitsubishi 4D56 2.5L: 2.477 cc (más grande).\n• Toyota 2L 2.4L: 2.446 cc (más grande).\n• Nissan TD23 2.3L: 2.289 cc (similar).",
+                  en: "The R2 displaces 2,184 cc and is derived from the Mazda F2 2.2 block. It is a 4-cylinder inline diesel with an aluminium head and direct-drive OHC valvetrain. The 2.2 L displacement is typical of 80s-90s Japanese diesel engines.\n\nComparison:\n• Mitsubishi 4D56 2.5L: 2,477 cc (larger).\n• Toyota 2L 2.4L: 2,446 cc (larger).\n• Nissan TD23 2.3L: 2,289 cc (similar).",
                 },
               },
             },
@@ -884,25 +884,25 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Bore × carrera del R2", en: "R2 bore × stroke" },
                 body: {
-                  es: "El R2 tiene la misma relación bore×carrera que el RF (86×94 mm). Esta configuración de 'carrera larga' (undersquare) es típica de motores diésel que priorizan el par a bajas revoluciones sobre la potencia máxima.\n\nLa carrera de 94 mm genera una velocidad de pistón mayor que en el F8 (77 mm), lo que junto a la alta compresión (22,7:1) es lo que produce el característico ruido diésel del R2 — el llamado 'golpeteo de émbolo'.",
-                  en: "The R2 has the same bore×stroke as the RF (86×94 mm). This 'long stroke' (undersquare) configuration is typical of diesel engines that prioritise low-end torque over peak power.\n\nThe 94 mm stroke generates higher piston speed than the F8 (77 mm), which together with the high compression ratio (22.7:1) produces the characteristic diesel knock of the R2 — the so-called 'piston slap'.",
+                  es: "El R2 tiene una relación bore×carrera de 86×94 mm. Esta configuración de 'carrera larga' (undersquare) es típica de motores diésel que priorizan el par a bajas revoluciones sobre la potencia máxima.\n\nLa carrera de 94 mm genera una velocidad de pistón mayor que en el F8 (77 mm), lo que junto a la alta compresión (22,7:1) es lo que produce el característico ruido diésel del R2 — el llamado 'golpeteo de émbolo'.",
+                  en: "The R2 has a bore×stroke of 86×94 mm. This 'long stroke' (undersquare) configuration is typical of diesel engines that prioritise low-end torque over peak power.\n\nThe 94 mm stroke generates higher piston speed than the F8 (77 mm), which together with the high compression ratio (22.7:1) produces the characteristic diesel knock of the R2 — the so-called 'piston slap'.",
                 },
               },
             },
           },
           {
             label: { es: "Distribución", en: "Valvetrain" },
-            value: { es: "OHV 8v (árbol de levas en bloque)", en: "OHV 8v (pushrod)" },
+            value: { es: "OHC 8v de accionamiento directo", en: "Direct-drive OHC 8v" },
             info: {
               tooltip: {
-                es: "Motor de empujadores — tecnología de los 50 perdurable",
-                en: "Pushrod engine — 1950s technology, durable",
+                es: "OHC directo — sin varillas ni balancines",
+                en: "Direct-drive OHC — no pushrods or rockers",
               },
               dialog: {
-                title: { es: "Distribución OHV del R2", en: "R2 OHV valvetrain" },
+                title: { es: "Distribución OHC del R2", en: "R2 OHC valvetrain" },
                 body: {
-                  es: "El sistema OHV (OverHead Valve) con árbol de levas en el bloque es la tecnología de distribución más antigua y simple que existe. En el R2:\n• El árbol de levas está dentro del bloque y acciona las válvulas mediante varillas (pushrods) y balancines.\n• Es fiable, fácil de ajustar y no requiere cadena compleja.\n• La regulación de válvulas (cada 100.000 km) se ajusta manualmente con galgas — no tiene taqués hidráulicos.\n• Las válvulas están en la culata pero el árbol de levas está abajo, lo que limita la velocidad máxima del motor (~4.500 rpm).",
-                  en: "The OHV (OverHead Valve) system with block-mounted camshaft is the oldest and simplest valvetrain technology. In the R2:\n• The camshaft is inside the block and actuates the valves via pushrods and rockers.\n• It is reliable, easy to adjust and does not require a complex chain.\n• Valve adjustment (every 100,000 km) is done manually with feeler gauges — no hydraulic lifters.\n• Valves are in the head but camshaft is down below, limiting maximum engine speed (~4,500 rpm).",
+                  es: "El R2 usa un árbol de levas en cabeza (OHC) de accionamiento directo. El propio manual del R2 lo describe así: no hay varillas de empuje ni balancines; la leva actúa directamente sobre el empujador y el disco de ajuste. En el R2:\n• Un solo árbol de levas en la culata acciona las 8 válvulas (2 por cilindro).\n• No hay varillas ni balancines que puedan romperse o desgastarse.\n• La regulación de válvulas (cada ~100.000 km) se hace con discos de ajuste (shims) y galgas, no con tuercas de balancín.\n• El régimen máximo es modesto (~4.500 rpm), propio de un diésel de precámara.",
+                  en: "The R2 uses a direct-drive overhead camshaft (OHC). The R2 workshop manual describes it this way: there are no pushrods or rockers; the cam acts directly on the tappet and adjusting shim. In the R2:\n• A single overhead camshaft actuates all 8 valves (2 per cylinder).\n• There are no pushrods or rockers to break or wear.\n• Valve adjustment (every ~100,000 km) is done with adjusting shims and feeler gauges, not rocker nuts.\n• Maximum engine speed is modest (~4,500 rpm), typical of a pre-chamber diesel.",
                 },
               },
             },
@@ -955,8 +955,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Potencia del R2", en: "R2 power output" },
                 body: {
-                  es: "Con solo 70 CV, el R2 es el menos potente de los tres motores. Sin embargo, el par a bajas rpm lo compensa en off-road. La potencia máxima se alcanza a solo 4.050 rpm (contra las 5.500 del F8).\n\nEn carretera, el R2 acelera lentamente: ≈ 0-100 km/h en unos 20 segundos. La velocidad máxima es de ≈ 110-115 km/h, y mantener 100 km/h en autovía supone tener el motor a ≈ 3.500 rpm, con el ruido y consumo resultantes.\n\nPara mejorar la potencia, se pueden instalar turbos de la serie B2200/Bongo después de 1993, con una presión de 0,5 bar.",
-                  en: "At only 70 hp, the R2 is the least powerful of the three engines. However, low-rpm torque compensates off-road. Peak power is reached at only 4,050 rpm (vs 5,500 rpm of the F8).\n\nOn road, the R2 accelerates slowly: ≈ 0-100 km/h in about 20 seconds. Top speed is ≈ 110-115 km/h, and maintaining 100 km/h on the motorway means running at ≈ 3,500 rpm, with resulting noise and consumption.\n\nTo improve power, turbos from post-1993 B2200/Bongo can be fitted, at 0.5 bar boost.",
+                  es: "Con solo 70 CV, el R2 es el menos potente de los dos motores. Sin embargo, el par a bajas rpm lo compensa en off-road. La potencia máxima se alcanza a solo 4.050 rpm (contra las 5.500 del F8).\n\nEn carretera, el R2 acelera lentamente: ≈ 0-100 km/h en unos 20 segundos. La velocidad máxima es de ≈ 110-115 km/h, y mantener 100 km/h en autovía supone tener el motor a ≈ 3.500 rpm, con el ruido y consumo resultantes.\n\nPara mejorar la potencia, se pueden instalar turbos de la serie B2200/Bongo después de 1993, con una presión de 0,5 bar.",
+                  en: "At only 70 hp, the R2 is the least powerful of the two engines. However, low-rpm torque compensates off-road. Peak power is reached at only 4,050 rpm (vs 5,500 rpm of the F8).\n\nOn road, the R2 accelerates slowly: ≈ 0-100 km/h in about 20 seconds. Top speed is ≈ 110-115 km/h, and maintaining 100 km/h on the motorway means running at ≈ 3,500 rpm, with resulting noise and consumption.\n\nTo improve power, turbos from post-1993 B2200/Bongo can be fitted, at 0.5 bar boost.",
                 },
               },
             },
@@ -972,8 +972,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Par motor del R2", en: "R2 torque" },
                 body: {
-                  es: "Con 142 Nm a 2.500 rpm, el R2 tiene el par más bajo de los tres motores (F8: 133 Nm, RF: 121 Nm). Su ventaja es cómo entrega el par: comienza a los 1.200 rpm y se mantiene plano hasta las 2.500 rpm.\n\nEn off-road práctico:\n• 4L permite subir pendientes del 60% sin acelerar.\n• La respuesta a bajas rpm es ideal para trial de precisión.\n• Al no tener turbo, la entrega de potencia es predecible y sin sobresaltos.\n• No hay 'lag' de turbo que pueda sorprender en terrenos técnicos.",
-                  en: "At 142 Nm at 2,500 rpm, the R2 has the lowest torque of the three engines (F8: 133 Nm, RF: 121 Nm). Its advantage is how torque is delivered: it starts at 1,200 rpm and stays flat until 2,500 rpm.\n\nIn practical off-road:\n• 4L allows climbing 60% gradients without accelerating.\n• Low-rpm response is ideal for precision trial.\n• Without a turbo, power delivery is predictable and smooth.\n• No turbo lag to surprise you on technical terrain.",
+                  es: "Con 142 Nm a 2.500 rpm, el R2 tiene más par que el F8 (142 Nm frente a 133 Nm). Su ventaja es cómo entrega el par: comienza a los 1.200 rpm y se mantiene plano hasta las 2.500 rpm.\n\nEn off-road práctico:\n• 4L permite subir pendientes del 60% sin acelerar.\n• La respuesta a bajas rpm es ideal para trial de precisión.\n• Al no tener turbo, la entrega de potencia es predecible y sin sobresaltos.\n• No hay 'lag' de turbo que pueda sorprender en terrenos técnicos.",
+                  en: "At 142 Nm at 2,500 rpm, the R2 has more torque than the F8 (142 Nm vs 133 Nm). Its advantage is how torque is delivered: it starts at 1,200 rpm and stays flat until 2,500 rpm.\n\nIn practical off-road:\n• 4L allows climbing 60% gradients without accelerating.\n• Low-rpm response is ideal for precision trial.\n• Without a turbo, power delivery is predictable and smooth.\n• No turbo lag to surprise you on technical terrain.",
                 },
               },
             },
@@ -983,14 +983,14 @@ export const aboutSections: AboutSection[] = [
             value: { es: "≈ 40–42 kW/t", en: "≈ 40–42 kW/t" },
             info: {
               tooltip: {
-                es: "Baja relación — el motor menos potente de los tres",
-                en: "Low ratio — the least powerful of the three",
+                es: "Baja relación — el motor menos potente de los dos",
+                en: "Low ratio — the least powerful of the two",
               },
               dialog: {
                 title: { es: "Relación potencia/peso del R2", en: "R2 power-to-weight ratio" },
                 body: {
-                  es: "Con 40-42 kW/t, el R2 es el más lento de los tres motores. Para referencia:\n• F8: 48-50 kW/t (más potencia específica).\n• RF: ≈ 36 kW/t (similar).\n• Un Rocsta R2 pesa ≈ 1.270 kg con el motor diésel más pesado (190 kg vs 155 kg del F8).\n\nEn la práctica: el R2 acelera lo justo para incorporarse al tráfico. Las cuestas largas requieren reducir marcha. El consumo en autovía a 100 km/h es alto (≈ 8-9 L/100 km) porque el motor va muy revolucionado.",
-                  en: "At 40-42 kW/t, the R2 is the slowest of the three engines. For reference:\n• F8: 48-50 kW/t (more specific power).\n• RF: ≈ 36 kW/t (similar).\n• A Rocsta R2 weighs ≈ 1,270 kg with the heavier diesel engine (190 kg vs 155 kg of the F8).\n\nIn practice: the R2 accelerates barely enough to merge into traffic. Long hills require downshifting. Motorway consumption at 100 km/h is high (≈ 8-9 L/100 km) because the engine runs at high rpm.",
+                  es: "Con 40-42 kW/t, el R2 es el más lento de los dos motores. Para referencia:\n• F8: 48-50 kW/t (más potencia específica).\n• Un Rocsta R2 pesa ≈ 1.270 kg con el motor diésel más pesado (190 kg vs 155 kg del F8).\n\nEn la práctica: el R2 acelera lo justo para incorporarse al tráfico. Las cuestas largas requieren reducir marcha. El consumo en autovía a 100 km/h es alto (≈ 8-9 L/100 km) porque el motor va muy revolucionado.",
+                  en: "At 40-42 kW/t, the R2 is the slowest of the two engines. For reference:\n• F8: 48-50 kW/t (more specific power).\n• A Rocsta R2 weighs ≈ 1,270 kg with the heavier diesel engine (190 kg vs 155 kg of the F8).\n\nIn practice: the R2 accelerates barely enough to merge into traffic. Long hills require downshifting. Motorway consumption at 100 km/h is high (≈ 8-9 L/100 km) because the engine runs at high rpm.",
                 },
               },
             },
@@ -1009,8 +1009,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Bloque y culata del R2", en: "R2 block and head" },
                 body: {
-                  es: "El R2 comparte bloque y culata con el RF. El bloque de hierro fundido es virtualmente indestructible. La culata de aluminio, sin embargo, es un punto crítico:\n• Las precámaras en la culata son una zona de alta temperatura y presión.\n• Con el tiempo (> 200.000 km), aparecen microfisuras alrededor de las precámaras.\n• Estas fisuras causan pérdida de compresión y consumo de aceite.\n• La sustitución de la culata por una de segunda mano es posible, pero verificar que no tenga grietas.\n\nEl bloque admite rectificados de hasta 0,5 mm. Se recomienda verificar la planitud de la culata al menor síntoma de sobrecalentamiento.",
-                  en: "The R2 shares the block and head with the RF. The cast-iron block is virtually indestructible. The aluminium head, however, is a critical point:\n• The pre-chambers in the head are a high-temperature, high-pressure zone.\n• Over time (> 200,000 km), microcracks appear around the pre-chambers.\n• These cracks cause compression loss and oil consumption.\n• Replacing the head with a second-hand unit is possible, but check for cracks.\n\nThe block can be overbored up to 0.5 mm. Check head flatness at the slightest sign of overheating.",
+                  es: "El R2 deriva del bloque Mazda F2 2.2. El bloque de hierro fundido es virtualmente indestructible. La culata de aluminio, sin embargo, es un punto crítico:\n• Las precámaras en la culata son una zona de alta temperatura y presión.\n• Con el tiempo (> 200.000 km), aparecen microfisuras alrededor de las precámaras.\n• Estas fisuras causan pérdida de compresión y consumo de aceite.\n• La sustitución de la culata por una de segunda mano es posible, pero verificar que no tenga grietas.\n\nEl bloque admite rectificados de hasta 0,5 mm. Se recomienda verificar la planitud de la culata al menor síntoma de sobrecalentamiento.",
+                  en: "The R2 is derived from the Mazda F2 2.2 block. The cast-iron block is virtually indestructible. The aluminium head, however, is a critical point:\n• The pre-chambers in the head are a high-temperature, high-pressure zone.\n• Over time (> 200,000 km), microcracks appear around the pre-chambers.\n• These cracks cause compression loss and oil consumption.\n• Replacing the head with a second-hand unit is possible, but check for cracks.\n\nThe block can be overbored up to 0.5 mm. Check head flatness at the slightest sign of overheating.",
                 },
               },
             },
@@ -1020,14 +1020,14 @@ export const aboutSections: AboutSection[] = [
             value: { es: "Correa dentada", en: "Toothed belt" },
             info: {
               tooltip: {
-                es: "Correa de distribución — cambiar cada 60.000 km",
-                en: "Timing belt — replace every 60,000 km",
+                es: "Correa de distribución — cambiar cada 80.000 km (preventivo)",
+                en: "Timing belt — replace every 80,000 km (preventive)",
               },
               dialog: {
                 title: { es: "Correa de distribución del R2", en: "R2 timing belt" },
                 body: {
-                  es: "El R2 también usa correa dentada (no cadena). El intervalo de cambio recomendado es 60.000 km o 4 años, más frecuente que el RF.\n\nAunque el R2 es OHV y menos crítico que el RF (las válvulas están más lejos de los pistones), la rotura de correa sigue siendo un problema costoso: válvulas dobladas y posible rotura de balancines.\n\nAl cambiar la correa, revisar la bomba de inyección (puede tener una polea auxiliar) y la bomba de agua si es correa-compartida.",
-                  en: "The R2 also uses a toothed belt (not a chain). Recommended replacement interval is 60,000 km or 4 years, more frequent than the RF.\n\nAlthough the R2 is OHV and less critical than the RF (valves are farther from pistons), belt breakage is still an expensive problem: bent valves and possible rocker breakage.\n\nWhen replacing the belt, check the injection pump (may have an auxiliary pulley) and the water pump if belt-driven.",
+                  es: "El R2 usa correa dentada (no cadena). Correa: 164 dientes × 25 mm (OEM R201-12-205).\n\nIntervalo oficial Mazda: 100.000 km, con inspección a los 40.000 km. Para un Rocsta viejo, 80.000 km o 5 años es una pauta preventiva más segura; no apures los 100.000 km.\n\nEl R2 es un motor de interferencia en la práctica: si la correa se rompe, las válvulas pueden doblarse. No hay balancines que romper (es OHC de accionamiento directo), pero el daño en válvulas y culata es caro.\n\nAl cambiar la correa:\n• Sustituye también el tensor y la bomba de agua (va accionada por la misma correa).\n• La bomba de inyección tiene su propia polea en el sistema; marca su posición antes de desmontar y recalibra el avance con comparador después.\n• No uses la correa de 162 dientes del RF: la del R2 es de 164 dientes.",
+                  en: "The R2 uses a toothed belt (not a chain). Belt: 164 teeth × 25 mm (OEM R201-12-205).\n\nOfficial Mazda interval: 100,000 km, with inspection at 40,000 km. On an old Rocsta, 80,000 km or 5 years is a safer preventive schedule; do not push it to 100,000 km.\n\nThe R2 is an interference engine in practice: if the belt breaks, the valves can bend. There are no rockers to break (it is direct-drive OHC), but valve and head damage is expensive.\n\nWhen replacing the belt:\n• Also replace the tensioner and the water pump (it is driven by the same belt).\n• The injection pump has its own sprocket in the system; mark its position before removal and reset the injection timing with a dial gauge afterwards.\n• Do not use the 162-tooth RF belt: the R2 uses 164 teeth.",
                 },
               },
             },
@@ -1043,8 +1043,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Capacidad de aceite del R2", en: "R2 oil capacity" },
                 body: {
-                  es: "Con 6,5 L (con filtro), el R2 tiene una capacidad de aceite notablemente mayor que el F8 (3,9 L) y el RF (4,7 L). Esto se debe al cárter más grande necesario para alojar el árbol de levas en bloque y los empujadores.\n\nBeneficios:\n• Mejor refrigeración del aceite (más volumen para disipar calor).\n• Intervalos de cambio más largos (hasta 10.000 km con aceite sintético).\n• Mayor capacidad para diluir contaminantes.\n\nContras: más aceite significa más coste por cambio y más peso total.",
-                  en: "At 6.5 L (with filter), the R2 has a notably larger oil capacity than the F8 (3.9 L) and the RF (4.7 L). This is due to the larger sump needed to house the block-mounted camshaft and pushrods.\n\nBenefits:\n• Better oil cooling (more volume to dissipate heat).\n• Longer change intervals (up to 10,000 km with synthetic oil).\n• Greater capacity to dilute contaminants.\n\nCons: more oil means higher cost per change and more total weight.",
+                  es: "Con 6,5 L (con filtro), el R2 tiene una capacidad de aceite notablemente mayor que el F8 (3,9 L). Esto se debe al cárter más grande del bloque diésel.\n\nBeneficios:\n• Mejor refrigeración del aceite (más volumen para disipar calor).\n• Intervalos de cambio más largos (hasta 10.000 km con aceite sintético).\n• Mayor capacidad para diluir contaminantes.\n\nContras: más aceite significa más coste por cambio y más peso total.",
+                  en: "At 6.5 L (with filter), the R2 has a notably larger oil capacity than the F8 (3.9 L). This is due to the larger sump of the diesel block.\n\nBenefits:\n• Better oil cooling (more volume to dissipate heat).\n• Longer change intervals (up to 10,000 km with synthetic oil).\n• Greater capacity to dilute contaminants.\n\nCons: more oil means higher cost per change and more total weight.",
                 },
               },
             },
@@ -1060,8 +1060,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Aceite recomendado para R2", en: "Recommended oil for R2" },
                 body: {
-                  es: "El aceite recomendado para el R2 es 5W-30 con especificación API CF/CI-4 para motores diésel. Alternativas:\n• Clima templado/frío: 5W-30 sintético (mejor arranque en frío).\n• Clima cálido (> 30°C): 10W-40 semisintético.\n• Motores con desgaste: 15W-40 mineral ayuda a reducir fugas.\n\nNo usar aceites para gasolina API SJ+ en el R2: no tienen los aditivos antidesgaste necesarios para los empujadores y el árbol de levas en bloque.\n\nCambio cada 7.500-10.000 km con filtro.",
-                  en: "Recommended oil for the R2 is 5W-30 with API CF/CI-4 diesel specification. Alternatives:\n• Temperate/cold climate: 5W-30 synthetic (better cold start).\n• Hot climate (> 30°C): 10W-40 semi-synthetic.\n• Worn engines: 15W-40 mineral helps reduce leaks.\n\nDo not use petrol engine oils API SJ+ in the R2: they lack the anti-wear additives needed for pushrods and block-mounted camshaft.\n\nChange every 7,500-10,000 km with filter.",
+                  es: "El aceite recomendado para el R2 es 5W-30 con especificación API CF/CI-4 para motores diésel. Alternativas:\n• Clima templado/frío: 5W-30 sintético (mejor arranque en frío).\n• Clima cálido (> 30°C): 10W-40 semisintético.\n• Motores con desgaste: 15W-40 mineral ayuda a reducir fugas.\n\nNo usar aceites para gasolina API SJ+ en el R2: no tienen los aditivos antidesgaste necesarios para el tren de válvulas y el árbol de levas en cabeza.\n\nCambio cada 7.500-10.000 km con filtro.",
+                  en: "Recommended oil for the R2 is 5W-30 with API CF/CI-4 diesel specification. Alternatives:\n• Temperate/cold climate: 5W-30 synthetic (better cold start).\n• Hot climate (> 30°C): 10W-40 semi-synthetic.\n• Worn engines: 15W-40 mineral helps reduce leaks.\n\nDo not use petrol engine oils API SJ+ in the R2: they lack the anti-wear additives needed for the valvetrain and overhead camshaft.\n\nChange every 7,500-10,000 km with filter.",
                 },
               },
             },
@@ -1071,14 +1071,14 @@ export const aboutSections: AboutSection[] = [
             value: { es: "≈ 190 kg", en: "≈ 190 kg" },
             info: {
               tooltip: {
-                es: "190 kg — el motor más pesado de los tres",
-                en: "190 kg — the heaviest of the three engines",
+                es: "190 kg — el motor más pesado de los dos",
+                en: "190 kg — the heaviest of the two engines",
               },
               dialog: {
                 title: { es: "Peso del motor R2", en: "R2 engine weight" },
                 body: {
-                  es: "Con 190 kg, el R2 es 35 kg más pesado que el F8 y 7 kg más ligero que el RF. Su mayor peso se debe al bloque más grande y al sistema OHV con empujadores.\n\nEsto afecta:\n• Al reparto de pesos delantero (el Rocsta R2 es más cabezudo).\n• Al desgaste de la suspensión delantera (ballestas y amortiguadores).\n• A la capacidad de remolque (el peso extra cuenta como tara).\n\nEn off-road, el peso extra delante puede mejorar la tracción en pendientes, pero empeora la flotación en barro y arena.",
-                  en: "At 190 kg, the R2 is 35 kg heavier than the F8 and 7 kg lighter than the RF. Its greater weight is due to the larger block and OHV pushrod system.\n\nThis affects:\n• Front weight distribution (the R2 Rocsta is more nose-heavy).\n• Front suspension wear (leaf springs and dampers).\n• Towing capacity (the extra weight counts as tare).\n\nOff-road, the extra front weight can improve traction on slopes, but worsens flotation in mud and sand.",
+                  es: "Con 190 kg, el R2 es 35 kg más pesado que el F8. Su mayor peso se debe al bloque diésel, más robusto y con más hierro.\n\nEsto afecta:\n• Al reparto de pesos delantero (el Rocsta R2 es más cabezudo).\n• Al desgaste de la suspensión delantera (ballestas y amortiguadores).\n• A la capacidad de remolque (el peso extra cuenta como tara).\n\nEn off-road, el peso extra delante puede mejorar la tracción en pendientes, pero empeora la flotación en barro y arena.",
+                  en: "At 190 kg, the R2 is 35 kg heavier than the F8. Its greater weight is due to the more robust diesel block with more iron content.\n\nThis affects:\n• Front weight distribution (the R2 Rocsta is more nose-heavy).\n• Front suspension wear (leaf springs and dampers).\n• Towing capacity (the extra weight counts as tare).\n\nOff-road, the extra front weight can improve traction on slopes, but worsens flotation in mud and sand.",
                 },
               },
             },
@@ -1111,8 +1111,8 @@ export const aboutSections: AboutSection[] = [
               dialog: {
                 title: { es: "Depósito de combustible", en: "Fuel tank" },
                 body: {
-                  es: "El depósito de 62 L es el mismo para todos los motores. La autonomía del R2 varía según conducción:\n• Carretera: ≈ 700-850 km (consumo 7-9 L/100 km).\n• Off-road/ciudad: ≈ 500-600 km (consumo 10-12 L/100 km).\n\nEl R2 es el más eficiente de los tres motores en consumo de combustible, pero su menor velocidad máxima hace que la autonomía real en autovía sea similar a la del F8.\n\nSe recomienda no llevar el depósito por debajo de 1/4 para evitar que la bomba de inyección coja aire.",
-                  en: "The 62 L tank is the same for all engines. Range in the R2 varies by driving:\n• Road: ≈ 700-850 km (consumption 7-9 L/100 km).\n• Off-road/city: ≈ 500-600 km (consumption 10-12 L/100 km).\n\nThe R2 is the most fuel-efficient of the three engines, but its lower top speed means real motorway range is similar to the F8.\n\nIt is recommended not to run the tank below 1/4 to prevent the injection pump from drawing air.",
+                  es: "El depósito de 62 L es el mismo para todos los motores. La autonomía del R2 varía según conducción:\n• Carretera: ≈ 700-850 km (consumo 7-9 L/100 km).\n• Off-road/ciudad: ≈ 500-600 km (consumo 10-12 L/100 km).\n\nEl R2 es el más eficiente de los dos motores en consumo de combustible, pero su menor velocidad máxima hace que la autonomía real en autovía sea similar a la del F8.\n\nSe recomienda no llevar el depósito por debajo de 1/4 para evitar que la bomba de inyección coja aire.",
+                  en: "The 62 L tank is the same for all engines. Range in the R2 varies by driving:\n• Road: ≈ 700-850 km (consumption 7-9 L/100 km).\n• Off-road/city: ≈ 500-600 km (consumption 10-12 L/100 km).\n\nThe R2 is the most fuel-efficient of the two engines, but its lower top speed means real motorway range is similar to the F8.\n\nIt is recommended not to run the tank below 1/4 to prevent the injection pump from drawing air.",
                 },
               },
             },
@@ -1120,278 +1120,13 @@ export const aboutSections: AboutSection[] = [
         ],
         notes: {
           es:
-            "Versión más antigua, presente en los primeros Rocsta (1990–1993 aprox.). Motor de empuje " +
-            "con árbol de levas en bloque; robusto y de fácil reparación, aunque con más vibración que " +
-            "el RF. Derivado de la pickup Mazda B2200 / Bongo. Comparte muchas piezas con el RF.",
+            "Diésel atmosférico de 2,2 L, derivado de la pickup Mazda B2200 / Bongo. Distribución OHC " +
+            "de accionamiento directo, sin varillas ni balancines; robusto y de fácil reparación, " +
+            "aunque más ruidoso y vibrante que el gasolina. Correa de distribución: 164 dientes.",
           en:
-            "Older version, found in early Rocsta units (approx. 1990–1993). Pushrod engine with " +
-            "block-mounted camshaft; robust and easy to repair, though noisier than the RF. Derived from " +
-            "the Mazda B2200 / Bongo pickup. Shares many parts with the RF.",
-        },
-      },
-      {
-        code: {
-          es: "Mazda RF — 2.0 Diésel (segunda generación)",
-          en: "Mazda RF — 2.0 Diesel (second generation)",
-        },
-        fuel: { es: "Diésel", en: "Diesel" },
-        specs: [
-          {
-            label: { es: "Cilindrada", en: "Displacement" },
-            value: { es: "1.998 cc · 4 cil. en línea", en: "1,998 cc · 4-cyl inline" },
-            info: {
-              tooltip: {
-                es: "2,0 litros — basado en el bloque FE de Mazda",
-                en: "2.0 litres — based on the Mazda FE block",
-              },
-              dialog: {
-                title: { es: "Cilindrada del RF", en: "RF displacement" },
-                body: {
-                  es: "El RF es una variante diésel del motor Mazda FE, con sus mismas dimensiones cúbicas: 1.998 cm³ y configuración cuadrada de 86 mm de diámetro por 86 mm de carrera. No comparte cilindrada con el R2 (2.184 cc), aunque ambos se usaron en el Rocsta.\n\nComparativa:\n• R2 (OHV): 2.184 cc — 86×94 mm.\n• RF (SOHC): 1.998 cc — 86×86 mm.\n• Ambos comparten el bloque de hierro fundido, pero la culata y la distribución son distintas.",
-                  en: "The RF is a diesel variant of the Mazda FE engine, sharing its same cubic dimensions: 1,998 cm³ and a square configuration of 86 mm bore by 86 mm stroke. It does not share displacement with the R2 (2,184 cc), although both were used in the Rocsta.\n\nComparison:\n• R2 (OHV): 2,184 cc — 86×94 mm.\n• RF (SOHC): 1,998 cc — 86×86 mm.\n• Both share the cast-iron block, but the head and valvetrain differ.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Bore × carrera", en: "Bore × stroke" },
-            value: { es: "86 × 86 mm", en: "86 × 86 mm" },
-            info: {
-              tooltip: {
-                es: "Configuración cuadrada — misma relación que el FE gasolina",
-                en: "Square configuration — same as the FE petrol",
-              },
-              dialog: {
-                title: { es: "Bore × carrera del RF", en: "RF bore × stroke" },
-                body: {
-                  es: "El RF hereda la configuración cuadrada del FE (86×86 mm), con diámetro y carrera idénticos. Esto lo diferencia del R2, que tiene carrera más larga (94 mm).\n\n• La velocidad media del pistón a 4.000 rpm es de ≈ 11,5 m/s, inferior a la del R2.\n• La relación biela/carrera es más favorable que en el R2, reduciendo el desgaste lateral.\n• Al ser cuadrado (bore = stroke), ofrece un equilibrio entre par a bajas rpm y capacidad de giro.",
-                  en: "The RF inherits the square configuration from the FE (86×86 mm), with identical bore and stroke. This differentiates it from the R2, which has a longer stroke (94 mm).\n\n• Mean piston speed at 4,000 rpm is ≈ 11.5 m/s, lower than the R2.\n• The conrod/stroke ratio is more favourable than the R2, reducing side wear.\n• Being square (bore = stroke), it offers a balance between low-end torque and revving ability.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Distribución", en: "Valvetrain" },
-            value: { es: "SOHC 8v (árbol de levas en cabeza)", en: "SOHC 8v (overhead camshaft)" },
-            info: {
-              tooltip: {
-                es: "SOHC — más refinado que el OHV del R2",
-                en: "SOHC — more refined than the R2's OHV",
-              },
-              dialog: {
-                title: { es: "Distribución del RF", en: "RF valvetrain" },
-                body: {
-                  es: "El RF usa un árbol de levas en cabeza (SOHC) con 8 válvulas, accionado por correa dentada. Esta es su mejora principal sobre el R2:\n\nVentajas:\n• Más silencioso (sin empujadores).\n• Mayor velocidad máxima del motor (hasta 4.500-4.800 rpm).\n• Válvulas accionadas directamente por balancines sobre el árbol de levas: desgaste más uniforme.\n• Mejor comportamiento térmico de la culata.\n\nDesventajas:\n• Correa de distribución más crítica (interferencia).\n• Ajuste válvulas cada 100.000 km, manual con galgas.",
-                  en: "The RF uses an overhead camshaft (SOHC) with 8 valves, driven by a toothed belt. This is its main improvement over the R2:\n\nAdvantages:\n• Quieter (no pushrods).\n• Higher engine speed (up to 4,500-4,800 rpm).\n• Valves actuated directly by rockers on the camshaft: more uniform wear.\n• Better thermal behaviour of the cylinder head.\n\nDisadvantages:\n• Timing belt more critical (interference).\n• Valve adjustment every 100,000 km, manual with feeler gauges.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Alimentación", en: "Fueling" },
-            value: {
-              es: "Inyección indirecta mecánica (cámara de torbellino)",
-              en: "Mechanical indirect injection (swirl chamber)",
-            },
-            info: {
-              tooltip: {
-                es: "Inyección indirecta con precámara de torbellino",
-                en: "Indirect injection with swirl pre-chamber",
-              },
-              dialog: {
-                title: { es: "Alimentación del RF", en: "RF fueling system" },
-                body: {
-                  es: "El RF usa inyección indirecta mecánica con cámara de torbellino (swirl chamber), una evolución de la precámara del R2:\n• La cámara de torbellino genera un flujo de aire rotacional que mezcla mejor el combustible con el aire.\n• Mejor eficiencia que la precámara simple del R2.\n• Arranque en frío más fácil y humo blanco reducido.\n\nLa bomba de inyección es una Bosch VE mecánica (sin electrónica). Su ventaja: si la batería está muerta, se puede arrancar a empujón. Su desventaja: no hay control electrónico de la inyección, por lo que el consumo es fijo y la respuesta a la altitud no se compensa.",
-                  en: "The RF uses mechanical indirect injection with a swirl chamber, an evolution of the R2 pre-chamber:\n• The swirl chamber creates a rotational airflow that mixes fuel and air better.\n• Better efficiency than the simple pre-chamber of the R2.\n• Easier cold starting and reduced white smoke.\n\nThe injection pump is a mechanical Bosch VE (no electronics). Its advantage: if the battery is dead, the engine can be push-started. Its disadvantage: no electronic injection control, so consumption is fixed and altitude response is not compensated.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Compresión", en: "Compression ratio" },
-            value: { es: "22,9 : 1", en: "22.9 : 1" },
-            info: {
-              tooltip: {
-                es: "22,9:1 — muy alta, típica de diésel atmosférico",
-                en: "22.9:1 — very high, typical of NA diesel",
-              },
-              dialog: {
-                title: { es: "Compresión del RF", en: "RF compression ratio" },
-                body: {
-                  es: "Con 22,9:1, el RF tiene una relación de compresión ligeramente superior a la del R2 (22,7:1). Esta alta compresión es necesaria para la autoignición del gasoil en motores atmosféricos.\n\nLa compresión del RF se mide en bares (normalmente 28-32 bar en frío). Valores por debajo de 22 bar indican desgaste severo.\n\nAl igual que en el R2, una diferencia entre cilindros > 3 bar indica problemas localizados (anillos pegados, válvula quemada).",
-                  en: "At 22.9:1, the RF has a slightly higher compression ratio than the R2 (22.7:1). This high compression is necessary for diesel autoignition in naturally aspirated engines.\n\nRF compression is measured in bar (normally 28-32 bar cold). Values below 22 bar indicate severe wear.\n\nAs with the R2, a difference between cylinders > 3 bar indicates localised problems (stuck rings, burnt valve).",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Potencia", en: "Power" },
-            value: { es: "≈ 45 kW (61 CV) a 4.000 rpm", en: "≈ 45 kW (61 hp) @ 4,000 rpm" },
-            info: {
-              tooltip: {
-                es: "61 CV — potencia modesta, típica de diésel atmosférico",
-                en: "61 hp — modest power, typical of NA diesel",
-              },
-              dialog: {
-                title: { es: "Potencia del RF", en: "RF power output" },
-                body: {
-                  es: "Con 61 CV, el RF ofrece 9 CV menos que el R2. La potencia máxima se alcanza a 4.000 rpm. La ventaja del RF sobre el R2 no es la potencia, sino el refinamiento: el SOHC es más silencioso y suave que el OHV de empujadores.\n\nEn carretera:\n• 0-100 km/h: ≈ 20-22 segundos.\n• Velocidad máxima: ≈ 110-115 km/h.\n• Consumo: 7,5-9,5 L/100 km en carretera.\n\nEl RF atmosférico es el más lento de los tres motores, pero en off-road su par a bajas rpm (121 Nm a 2.750 rpm) lo hace perfectamente funcional.",
-                  en: "At 61 hp, the RF offers 9 hp less than the R2. Peak power is reached at 4,000 rpm. The RF's advantage over the R2 is not power, but refinement: the SOHC is quieter and smoother than the OHV pushrod design.\n\nOn road:\n• 0-100 km/h: ≈ 20-22 seconds.\n• Top speed: ≈ 110-115 km/h.\n• Consumption: 7.5-9.5 L/100 km on road.\n\nThe naturally aspirated RF is the slowest of the three engines, but off-road its low-end torque (121 Nm at 2,750 rpm) makes it perfectly functional.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Par", en: "Torque" },
-            value: { es: "121 Nm a 2.750 rpm", en: "121 Nm @ 2,750 rpm" },
-            info: {
-              tooltip: {
-                es: "121 Nm — menos que el R2, pero entrega más progresiva",
-                en: "121 Nm — less than the R2, but smoother delivery",
-              },
-              dialog: {
-                title: { es: "Par motor del RF", en: "RF torque" },
-                body: {
-                  es: "Con 121 Nm a 2.750 rpm, el RF tiene el par más bajo de los tres motores (F8: 133 Nm, R2: 142 Nm). Sin embargo, su curva de par es más lineal y progresiva.\n\nEn off-road:\n• Ideal para escalada técnica donde se necesita precisión.\n• La progresividad evita pérdidas de tracción por exceso de par.\n• Baja reducción (4L) permite circular a ritmo de senderismo.\n• Al no tener turbo, la entrega de potencia es predecible y sin sobresaltos.",
-                  en: "At 121 Nm @ 2,750 rpm, the RF has the lowest torque of the three engines (F8: 133 Nm, R2: 142 Nm). However, its torque curve is more linear and progressive.\n\nOff-road:\n• Ideal for technical climbing where precision is needed.\n• Progressiveness avoids traction loss from excess torque.\n• Low reduction (4L) allows hiking-pace travel.\n• Without a turbo, power delivery is predictable and smooth.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Relación pot./peso", en: "Power/weight" },
-            value: { es: "≈ 36 kW/t", en: "≈ 36 kW/t" },
-            info: {
-              tooltip: {
-                es: "36 kW/t — la más baja de los tres motores",
-                en: "36 kW/t — the lowest of the three engines",
-              },
-              dialog: {
-                title: { es: "Relación potencia/peso del RF", en: "RF power-to-weight ratio" },
-                body: {
-                  es: "Con 36 kW/t, el RF es el que peor relación potencia/peso ofrece de los tres.\n\nComparativa RF vs. competidores de época:\n• Land Rover 200Tdi: ≈ 50 kW/t (mejor, turbo).\n• Mitsubishi 4D56 T: ≈ 54 kW/t (mejor, turbo).\n• Mercedes-Benz OM616 (G-Wagen 240D): ≈ 35 kW/t (similar).\n\nEl RF no es rápido, pero en todoterreno es suficiente con la reductora.",
-                  en: "At 36 kW/t, the RF has the worst power-to-weight ratio of the three.\n\nRF vs. contemporaries:\n• Land Rover 200Tdi: ≈ 50 kW/t (better, turbo).\n• Mitsubishi 4D56 T: ≈ 54 kW/t (better, turbo).\n• Mercedes-Benz OM616 (G-Wagen 240D): ≈ 35 kW/t (similar).\n\nThe RF is not fast, but with low-range gearing it is adequate off-road.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Bloque / culata", en: "Block / head" },
-            value: {
-              es: "Bloque hierro fundido · culata aluminio",
-              en: "Cast-iron block · aluminium head",
-            },
-            info: {
-              tooltip: {
-                es: "Mismo bloque R2, diferente culata SOHC",
-                en: "Same R2 block, different SOHC head",
-              },
-              dialog: {
-                title: { es: "Bloque y culata del RF", en: "RF block and head" },
-                body: {
-                  es: "El RF comparte el bloque de hierro fundido con el R2 (mismos cilindros, mismas cotas). La culata de aluminio es diferente: aloja el árbol de levas en cabeza en lugar de tener alojamiento para empujadores.\n\nEsto significa que:\n• El bloque es el mismo y muchas piezas internas son intercambiables.\n• La culata NO es intercambiable con la del R2 (diferente diseño de la precámara y distribución).\n• La culata del RF es menos propensa a grietas que la del R2.\n• Un sobrecalentamiento también puede dañarla.",
-                  en: "The RF shares the cast-iron block with the R2 (same cylinders, same dimensions). The aluminium head is different: it houses the overhead camshaft instead of pushrod accommodation.\n\nThis means:\n• The block is the same and many internal parts are interchangeable.\n• The head is NOT interchangeable with the R2 (different pre-chamber and valvetrain design).\n• The RF head is less prone to cracking than the R2.\n• Overheating can still damage it.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Capacidad aceite", en: "Oil capacity" },
-            value: { es: "4,7 L (con filtro)", en: "4.7 L (with filter)" },
-            info: {
-              tooltip: {
-                es: "4,7 L — más que el F8 (3,9), menos que el R2 (6,5)",
-                en: "4.7 L — more than F8 (3.9), less than R2 (6.5)",
-              },
-              dialog: {
-                title: { es: "Capacidad de aceite del RF", en: "RF oil capacity" },
-                body: {
-                  es: "La capacidad de aceite del RF es de 4,7 L (con filtro), intermedia entre el F8 (3,9 L) y el R2 (6,5 L).\n\nIntervalos de cambio:\n• Aceite mineral: cada 5.000 km.\n• Aceite semisintético: cada 7.500 km.\n• Aceite sintético: cada 10.000 km.\n\nSe recomienda cambiar el filtro de aceite en cada cambio. El RF tiene un cárter de chapa de acero que puede dañarse en impactos. Los protectores de cárter son recomendables.",
-                  en: "The RF oil capacity is 4.7 L (with filter), between the F8 (3.9 L) and the R2 (6.5 L).\n\nChange intervals:\n• Mineral oil: every 5,000 km.\n• Semi-synthetic: every 7,500 km.\n• Fully synthetic: every 10,000 km.\n\nChange the oil filter at every service. The RF has a sheet-steel sump that can be damaged by impacts. Sump guards are recommended.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Aceite recomendado", en: "Recommended oil" },
-            value: { es: "5W-30", en: "5W-30" },
-            info: {
-              tooltip: {
-                es: "5W-30 diésel sintético — especificación API CF",
-                en: "5W-30 diesel synthetic — API CF spec",
-              },
-              dialog: {
-                title: { es: "Aceite recomendado para RF", en: "Recommended oil for RF" },
-                body: {
-                  es: "El aceite recomendado para el RF es 5W-30 sintético con especificación API CF/CI-4 para motores diésel.\n\nAlternativas:\n• 10W-40 semisintético: recomendado en climas cálidos (> 30°C).\n• 15W-40 mineral: para motores con desgaste avanzado (> 250.000 km).\n\nIMPORTANTE: No usar aceites para gasolina API SJ+. El RF necesita aditivos antidesgaste específicos para el SOHC y el tren de válvulas. Los aceites para gasolina no tienen los aditivos AW (anti-wear) en cantidad suficiente.",
-                  en: "Recommended oil for the RF is 5W-30 synthetic with API CF/CI-4 diesel specification.\n\nAlternatives:\n• 10W-40 semi-synthetic: recommended in hot climates (> 30°C).\n• 15W-40 mineral: for high-mileage engines (> 250,000 km).\n\nIMPORTANT: Do not use petrol engine oils API SJ+. The RF needs specific anti-wear additives for the SOHC and valve train. Petrol oils do not have sufficient AW additives.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Peso del motor", en: "Engine weight" },
-            value: { es: "≈ 197 kg", en: "≈ 197 kg" },
-            info: {
-              tooltip: {
-                es: "197 kg — el más pesado por la culata SOHC",
-                en: "197 kg — heaviest due to SOHC head",
-              },
-              dialog: {
-                title: { es: "Peso del motor RF", en: "RF engine weight" },
-                body: {
-                  es: "Con ≈ 197 kg (incluyendo accesorios), el RF es el más pesado de los tres motores. Es 7 kg más pesado que el R2 (190 kg) y 42 kg más que el F8 (155 kg).\n\nEl peso extra respecto al R2 se debe a:\n• Culata SOHC más grande y pesada (con árbol de levas y balancines).\n• Bomba de inyección y toberas.\n• Sistema de admisión con cámara de torbellino.\n\nEl mayor peso delante empeora ligeramente la maniobrabilidad off-road respecto al F8, pero el par adicional lo compensa.",
-                  en: "At ≈ 197 kg (including accessories), the RF is the heaviest of the three engines. It is 7 kg heavier than the R2 (190 kg) and 42 kg heavier than the F8 (155 kg).\n\nThe extra weight vs the R2 is due to:\n• Larger, heavier SOHC head (with camshaft and rockers).\n• Injection pump and nozzles.\n• Intake system with swirl chamber.\n\nThe extra front weight slightly worsens off-road manoeuvrability compared to the F8, but the additional torque compensates.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Refrigeración", en: "Cooling" },
-            value: { es: "Líquida (agua/anticongelante)", en: "Liquid (water/coolant)" },
-            info: {
-              tooltip: {
-                es: "Refrigeración líquida vital para motor diésel SOHC",
-                en: "Liquid cooling vital for SOHC diesel",
-              },
-              dialog: {
-                title: { es: "Sistema de refrigeración del RF", en: "RF cooling system" },
-                body: {
-                  es: "El sistema de refrigeración del RF comparte el radiador con el R2 (latón/cobre) pero usa una bomba de agua diferente, adaptada al bloque SOHC.\n\nEl RF tiene mejor refrigeración que el R2 porque la culata SOHC tiene canales de agua más eficientes. Sin embargo:\n• Un sobrecalentamiento puede agrietar la culata, aunque es menos común que en el R2.\n• La correa de distribución acciona la bomba de agua — cuidar ambas.\n• El termostato original (82°C) puede sustituirse por uno de 74°C en climas muy cálidos para evitar sobrecalentamiento en ralentí prolongado.",
-                  en: "The RF cooling system shares the radiator with the R2 (brass/copper) but uses a different water pump, adapted to the SOHC block.\n\nThe RF has better cooling than the R2 because the SOHC head has more efficient water channels. However:\n• Overheating can crack the head, although it is less common than in the R2.\n• The timing belt drives the water pump — care for both.\n• The original thermostat (82°C) can be replaced with a 74°C unit in very hot climates to avoid overheating at prolonged idle.",
-                },
-              },
-            },
-          },
-          {
-            label: { es: "Depósito", en: "Fuel tank" },
-            value: { es: "62 L", en: "62 L" },
-            info: {
-              tooltip: {
-                es: "62 L — autonomía RF ≈ 650-800 km",
-                en: "62 L — RF range ≈ 650-800 km",
-              },
-              dialog: {
-                title: { es: "Depósito de combustible", en: "Fuel tank" },
-                body: {
-                  es: "El depósito de 62 L ofrece al RF una autonomía de:\n• Carretera: ≈ 650-800 km (consumo 7,5-9,5 L/100 km).\n• Off-road/ciudad: ≈ 500-600 km (consumo 10-12 L/100 km).\n\nComparado con el R2, el RF consume ligeramente más en carretera (8,5 vs 8 L/100 km medio) pero ofrece mejor comportamiento en autovía.\n\nRecomendación: añadir aditivo antigel al diésel en inviernos severos. El gasoil puede formar parafinas que tapan los filtros a temperaturas < -10°C.",
-                  en: "The 62 L tank gives the RF a range of:\n• Road: ≈ 650-800 km (consumption 7.5-9.5 L/100 km).\n• Off-road/city: ≈ 500-600 km (consumption 10-12 L/100 km).\n\nCompared to the R2, the RF consumes slightly more on road (8.5 vs 8 L/100 km average) but offers better motorway behaviour.\n\nRecommendation: add anti-gel additive to diesel in severe winters. Diesel fuel can form paraffin that clogs filters at temperatures < -10°C.",
-                },
-              },
-            },
-          },
-        ],
-        notes: {
-          es:
-            "La elección lógica para off-road puro: par a bajas revoluciones ideal para escalar rocas o " +
-            "salir del barro. Más refinado y silencioso que el R2 gracias al SOHC. Consumo notablemente " +
-            "más bajo que el gasolina. Correa de distribución crítica: cambio obligatorio cada 80.000 km " +
-            "o 5 años. Derivado del motor Mazda FE de la serie 626 / Capella.",
-          en:
-            "The logical choice for pure off-road: low-rpm torque ideal for crawling rocks or escaping " +
-            "mud. More refined and quieter than the R2 thanks to the SOHC head. Significantly lower fuel " +
-            "consumption than the petrol. Critical timing belt: must be replaced every 80,000 km or " +
-            "5 years. Derived from the Mazda FE engine of the 626 / Capella series.",
+            "Naturally aspirated 2.2 L diesel derived from the Mazda B2200 / Bongo pickup. Direct-drive " +
+            "OHC valvetrain, with no pushrods or rockers; robust and easy to repair, though noisier and " +
+            "more vibration-prone than the petrol. Timing belt: 164 teeth.",
         },
       },
     ],
@@ -1494,11 +1229,11 @@ export const aboutSections: AboutSection[] = [
     title: { es: "Guía de RPM — Asia Rocsta 2.2 Diésel", en: "RPM guide — Asia Rocsta 2.2 Diesel" },
     intro: {
       es:
-        "El motor diésel Mazda R2 es un motor de empujadores (OHV) con árbol de levas en bloque, diseñado " +
+        "El motor diésel Mazda R2 es un OHC de accionamiento directo, diseñado " +
         "para entregar par a bajas revoluciones. No necesita ni debe girar alto: su zona de confort es mucho " +
         "más baja que la del gasolina.",
       en:
-        "The Mazda R2 diesel is a pushrod (OHV) engine with block-mounted camshaft, designed to deliver " +
+        "The Mazda R2 diesel is a direct-drive OHC engine, designed to deliver " +
         "torque at low RPM. It does not need or should not rev high: its comfort zone is much lower than " +
         "the petrol engine.",
     },
@@ -1565,8 +1300,8 @@ export const aboutSections: AboutSection[] = [
           dialog: {
             title: { es: "Zona roja del R2", en: "R2 red zone" },
             body: {
-              es: "La zona roja comienza entre las 4.200 y 4.500 RPM. No es recomendable mantener el motor de forma prolongada en este límite para evitar sobrecalentamientos o averías graves.\n\nRiesgos de circular en zona roja:\n• Sobrecalentamiento del bloque y la culata de aluminio.\n• Daños en el tren de válvulas (empujadores, balancines, árboles de levas).\n• Golpeteo mecánico por exceso de velocidad del pistón.\n• En el R2, la culata de aluminio es especialmente vulnerable al calor excesivo.\n\nA estas RPM con neumáticos 215/75R15, el vehículo estaría teóricamente por encima de su velocidad máxima real en cualquier marcha larga, por lo que alcanzar la zona roja en carretera normal es prácticamente imposible: la resistencia aerodinámica y el peso del vehículo actuarán de limitador natural mucho antes. El riesgo real de zona roja se da en bajadas largas con freno motor insuficiente o en situaciones de off-road con tracción en vacío (rueda en el aire).\n\nSi el motor frecuenta esta zona, revisar la bomba de inyección y los inyectores.",
-              en: "The red zone begins between 4,200 and 4,500 RPM. It is not advisable to keep the engine sustained at this limit for extended periods to avoid overheating or serious damage.\n\nRisks of driving in the red zone:\n• Block and aluminium head overheating.\n• Valve train damage (pushrods, rockers, camshafts).\n• Mechanical knock from excessive piston speed.\n• On the R2, the aluminium head is especially vulnerable to excess heat.\n\nAt these RPM with 215/75R15 tyres, the vehicle would theoretically be above its real top speed in any high gear, meaning reaching the red zone on normal roads is practically impossible: aerodynamic drag and vehicle weight will act as a natural limiter well before this point. The real red zone risk occurs on long descents with insufficient engine braking or in off-road situations with unloaded traction (wheel in the air).\n\nIf the engine frequently visits this zone, check the injection pump and injectors.",
+              es: "La zona roja comienza entre las 4.200 y 4.500 RPM. No es recomendable mantener el motor de forma prolongada en este límite para evitar sobrecalentamientos o averías graves.\n\nRiesgos de circular en zona roja:\n• Sobrecalentamiento del bloque y la culata de aluminio.\n• Daños en el tren de válvulas (taqués, discos de ajuste, árbol de levas).\n• Golpeteo mecánico por exceso de velocidad del pistón.\n• En el R2, la culata de aluminio es especialmente vulnerable al calor excesivo.\n\nA estas RPM con neumáticos 215/75R15, el vehículo estaría teóricamente por encima de su velocidad máxima real en cualquier marcha larga, por lo que alcanzar la zona roja en carretera normal es prácticamente imposible: la resistencia aerodinámica y el peso del vehículo actuarán de limitador natural mucho antes. El riesgo real de zona roja se da en bajadas largas con freno motor insuficiente o en situaciones de off-road con tracción en vacío (rueda en el aire).\n\nSi el motor frecuenta esta zona, revisar la bomba de inyección y los inyectores.",
+              en: "The red zone begins between 4,200 and 4,500 RPM. It is not advisable to keep the engine sustained at this limit for extended periods to avoid overheating or serious damage.\n\nRisks of driving in the red zone:\n• Block and aluminium head overheating.\n• Valve train damage (tappets, adjusting shims, camshaft).\n• Mechanical knock from excessive piston speed.\n• On the R2, the aluminium head is especially vulnerable to excess heat.\n\nAt these RPM with 215/75R15 tyres, the vehicle would theoretically be above its real top speed in any high gear, meaning reaching the red zone on normal roads is practically impossible: aerodynamic drag and vehicle weight will act as a natural limiter well before this point. The real red zone risk occurs on long descents with insufficient engine braking or in off-road situations with unloaded traction (wheel in the air).\n\nIf the engine frequently visits this zone, check the injection pump and injectors.",
             },
           },
         },
@@ -1956,8 +1691,8 @@ export const aboutSections: AboutSection[] = [
           dialog: {
             title: { es: "Remolque con freno", en: "Braked towing" },
             body: {
-              es: "El Rocsta puede remolcar hasta 1.000 kg con remolque provisto de freno propio. Esto es suficiente para:\n• Caravana pequeña (hasta 4 m).\n• Remolque de caballos pequeño.\n• Barco de hasta 4,5 m.\n\nEl motor más recomendado para remolque es el RF (par a bajas rpm). El F8 también sirve pero con mayor consumo. El R2 es el menos indicado por su menor potencia.\n\nAVISO: el peso máximo remolcable se reduce a 750 kg en pendientes pronunciadas (> 12%). No exceder en ningún caso.",
-              en: "The Rocsta can tow up to 1,000 kg with a braked trailer. This is sufficient for:\n• Small caravan (up to 4 m).\n• Small horse trailer.\n• Boat up to 4.5 m.\n\nThe most recommended engine for towing is the RF (low-end torque). The F8 also works but with higher consumption. The R2 is the least suitable due to its lower power.\n\nWARNING: the maximum towing weight is reduced to 750 kg on steep gradients (> 12%). Do not exceed under any circumstances.",
+              es: "El Rocsta puede remolcar hasta 1.000 kg con remolque provisto de freno propio. Esto es suficiente para:\n• Caravana pequeña (hasta 4 m).\n• Remolque de caballos pequeño.\n• Barco de hasta 4,5 m.\n\nEl motor más recomendado para remolque es el R2 por su par a bajas rpm. El F8 también sirve, pero con mayor consumo y menos par.\n\nAVISO: el peso máximo remolcable se reduce a 750 kg en pendientes pronunciadas (> 12%). No exceder en ningún caso.",
+              en: "The Rocsta can tow up to 1,000 kg with a braked trailer. This is sufficient for:\n• Small caravan (up to 4 m).\n• Small horse trailer.\n• Boat up to 4.5 m.\n\nThe most recommended engine for towing is the R2 thanks to its low-end torque. The F8 also works, but with higher consumption and less torque.\n\nWARNING: the maximum towing weight is reduced to 750 kg on steep gradients (> 12%). Do not exceed under any circumstances.",
             },
           },
         },
@@ -2095,20 +1830,20 @@ export const aboutSections: AboutSection[] = [
     items: [
       {
         title: {
-          es: "Correa de distribución (RF diésel) — CRÍTICO",
-          en: "Timing belt (RF diesel) — CRITICAL",
+          es: "Correa de distribución (R2 diésel) — CRÍTICO",
+          en: "Timing belt (R2 diesel) — CRITICAL",
         },
         description: {
           es:
-            "El fallo más peligroso del motor RF. La correa debe cambiarse cada 80.000 km o 5 años " +
-            "(lo que llegue primero), junto con la bomba de agua y los tensores. Una rotura destruye el " +
-            "motor por interferencia de válvulas. Muchos vehículos de segunda mano no tienen registro " +
-            "de este mantenimiento: verificar siempre antes de comprar.",
+            "El fallo más peligroso del motor R2. La correa debe cambiarse cada 80.000 km o 5 años " +
+            "(lo que llegue primero; el manual Mazda indica 100.000 km), junto con la bomba de agua y " +
+            "los tensores. Una rotura puede doblar válvulas y dañar la culata. Muchos vehículos de " +
+            "segunda mano no tienen registro de este mantenimiento: verificar siempre antes de comprar.",
           en:
-            "The most dangerous RF engine failure. The belt must be replaced every 80,000 km or 5 years " +
-            "(whichever comes first), along with the water pump and tensioners. A break destroys the " +
-            "engine due to valve interference. Many second-hand vehicles have no record of this service: " +
-            "always verify before buying.",
+            "The most dangerous R2 engine failure. The belt must be replaced every 80,000 km or 5 years " +
+            "(whichever comes first; Mazda specifies 100,000 km), along with the water pump and " +
+            "tensioners. A break can bend valves and damage the head. Many second-hand vehicles have no " +
+            "record of this service: always verify before buying.",
         },
       },
       {

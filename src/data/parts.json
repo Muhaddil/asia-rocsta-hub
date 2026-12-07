@@ -156,8 +156,8 @@
     "motor": "R2",
     "refs": ["Gates K015284XS", "Dayco KTBWP2960"],
     "notes": {
-      "es": "Intervalo de cambio recomendado: 80.000 km o 5 años. Incluir bomba de agua si tiene más de 120.000 km.",
-      "en": "Recommended replacement interval: 80,000 km or 5 years. Include water pump if it has over 120,000 km."
+      "es": "Intervalo de cambio recomendado: 80.000 km o 5 años (oficial Mazda: 100.000 km). Sustituir también la bomba de agua y el tensor, ya que la bomba va accionada por la misma correa.",
+      "en": "Recommended replacement interval: 80,000 km or 5 years (Mazda official: 100,000 km). Also replace the water pump and tensioner, as the pump is driven by the same belt."
     }
   },
   {
@@ -171,14 +171,14 @@
       "es": "Kit correa distribución para motor F8 gasolina.",
       "en": "Timing belt kit for F8 gasoline engine."
     },
-    "oem": "K906-12-205 (correa) / K900-12-700 (tensor)",
+    "oem": "K905-12-205 (correa) / F801-12-700 (tensor)",
     "equiv": ["Mazda 626 1.8 GD", "Mazda B1800"],
     "status": "verified",
     "motor": "F8",
-    "refs": ["Gates 5184XS", "Continental CT714", "Dayco 94104"],
+    "refs": ["Gates 5301XS", "Continental CT785", "Dayco 94036"],
     "notes": {
-      "es": "Verificar estado de los rodillos guía. Cambiar cada 80.000 km o 5 años.",
-      "en": "Check condition of guide rollers. Replace every 80,000 km or 5 years."
+      "es": "Correa de 104 dientes × 25 mm. Verificar estado de los rodillos guía. Cambiar cada 80.000 km o 5 años, junto con el tensor y la bomba de agua (va accionada por la misma correa).",
+      "en": "104-tooth × 25 mm belt. Check condition of guide rollers. Replace every 80,000 km or 5 years, together with the tensioner and water pump (it is driven by the same belt)."
     }
   },
   {

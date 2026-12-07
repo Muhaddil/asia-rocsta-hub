@@ -16,7 +16,7 @@ const ROWS: Row[] = [
   { itemKey: "maint.oilFilter", interval: "5.000 km", motors: ["F8", "R2"] },
   { itemKey: "maint.airFilter", interval: "20.000 km", motors: ["F8", "R2"] },
   { itemKey: "maint.fuelFilter", interval: "20.000 km", motors: ["R2"] },
-  { itemKey: "maint.timingBelt", interval: "80.000 km", motors: ["R2"], critical: true },
+  { itemKey: "maint.timingBelt", interval: "80.000 km", motors: ["F8", "R2"], critical: true },
   { itemKey: "maint.coolant", interval: "40.000 km / 2 ", motors: ["F8", "R2"] },
   { itemKey: "maint.gearbox", interval: "40.000 km", motors: ["F8", "R2"] },
   { itemKey: "maint.diff", interval: "40.000 km", motors: ["F8", "R2"] },
@@ -77,7 +77,10 @@ export function MaintenanceSchedule() {
             </thead>
             <tbody className="divide-y divide-border/60">
               {rows.map((r) => (
-                <tr key={r.itemKey} className="hover:bg-muted/40 transition-colors">
+                <tr
+                  key={`${r.itemKey}-${r.motors.join("-")}`}
+                  className="hover:bg-muted/40 transition-colors"
+                >
                   <td className="px-6 py-3 text-sm font-semibold text-foreground">
                     {t(r.itemKey)}
                   </td>
