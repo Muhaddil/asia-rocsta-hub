@@ -300,7 +300,7 @@ export function RocstaViewer() {
             {engineRunning ? t("viewer.stopEngine") : t("viewer.startEngine")}
           </button>
 
-          <div className="hidden sm:flex items-center gap-1.5 pl-2 border-l border-border">
+          <div className="flex items-center gap-1.5 sm:pl-2 sm:border-l border-border">
             {PAINT_PRESETS.map((preset) => (
               <button
                 key={preset.id}

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { EngineVariant } from "@/data/viewer-3d";
 
 export interface RocstaSceneHandles {
@@ -163,9 +163,23 @@ function isolateMaterial(mesh: THREE.Mesh): void {
   mesh.material = cloned;
 }
 
-async function buildRocstaSceneFromGlb(initialPaintHex: string): Promise<RocstaSceneHandles> {
+async function buildRocstaSceneFromGlb(
+  initialPaintHex: string,
+  onProgress?: (percent: number) => void,
+): Promise<RocstaSceneHandles> {
   const loader = new GLTFLoader();
-  const gltf = await loader.loadAsync(GLB_PATH);
+  const gltf = await new Promise<GLTF>((resolve, reject) => {
+    loader.load(
+      GLB_PATH,
+      resolve,
+      (event) => {
+        if (onProgress && event.lengthComputable && event.total > 0) {
+          onProgress(Math.min(100, Math.round((event.loaded / event.total) * 100)));
+        }
+      },
+      reject,
+    );
+  });
   const source = gltf.scene;
   const root = new THREE.Group();
   root.name = "RocstaGLB";
@@ -315,11 +329,15 @@ async function buildRocstaSceneFromGlb(initialPaintHex: string): Promise<RocstaS
   };
 }
 
-export async function buildRocstaScene(initialPaintHex = "#b8a487"): Promise<RocstaSceneHandles> {
+export async function buildRocstaScene(
+  initialPaintHex = "#b8a487",
+  onProgress?: (percent: number) => void,
+): Promise<RocstaSceneHandles> {
   try {
-    return await buildRocstaSceneFromGlb(initialPaintHex);
+    return await buildRocstaSceneFromGlb(initialPaintHex, onProgress);
   } catch (err) {
     console.warn("[viewer] No se pudo cargar Rocsta.glb, usando escena procedural:", err);
+    onProgress?.(100);
     return buildRocstaSceneProcedural(initialPaintHex);
   }
 }

@@ -786,6 +786,7 @@
   "viewer.startEngine": "Arrancar",
   "viewer.stopEngine": "Parar",
   "viewer.loading": "Cargando modelo 3D...",
+  "viewer.loadError": "No se pudo cargar el modelo 3D",
   "viewer.hoodOpenBadge": "Capó abierto",
   "viewer.resetView": "Restablecer",
   "viewer.controlsHint": "Arrastra para rotar · Rueda para zoom · Clic en piezas",

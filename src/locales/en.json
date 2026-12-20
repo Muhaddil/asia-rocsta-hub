@@ -786,6 +786,7 @@
   "viewer.startEngine": "Start engine",
   "viewer.stopEngine": "Stop engine",
   "viewer.loading": "Loading 3D model...",
+  "viewer.loadError": "Could not load the 3D model",
   "viewer.hoodOpenBadge": "Hood open",
   "viewer.resetView": "Reset view",
   "viewer.controlsHint": "Drag to orbit · Scroll to zoom · Click parts",

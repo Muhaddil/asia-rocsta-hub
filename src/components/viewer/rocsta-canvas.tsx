@@ -45,6 +45,7 @@ export function RocstaCanvas({
   const threeSceneRef = useRef<THREE.Scene | null>(null);
   const gridRef = useRef<THREE.GridHelper | null>(null);
   const [sceneReady, setSceneReady] = useState(false);
+  const [loadProgress, setLoadProgress] = useState<number | null>(null);
   const [sceneError, setSceneError] = useState<string | null>(null);
 
   const hoodOpenRef = useRef(hoodOpen);
@@ -54,6 +55,7 @@ export function RocstaCanvas({
   const turboVisibleRef = useRef(turboVisible);
   const xrayEnabledRef = useRef(xrayEnabled);
   const paintHexRef = useRef(paintHex);
+  const languageRef = useRef(language);
   const selectedKeyRef = useRef(selectedPartKey);
   const hoveredKeyRef = useRef<string | null>(null);
   const onSelectRef = useRef(onSelectPart);
@@ -117,6 +119,10 @@ export function RocstaCanvas({
     paintHexRef.current = paintHex;
     sceneRef.current?.setPaintColor(paintHex);
   }, [paintHex]);
+
+  useEffect(() => {
+    languageRef.current = language;
+  }, [language]);
 
   useEffect(() => {
     if (!cameraGoal) return;
@@ -256,7 +262,9 @@ export function RocstaCanvas({
     let cancelled = false;
     (async () => {
       try {
-        const handles = await buildRocstaScene(paintHexRef.current);
+        const handles = await buildRocstaScene(paintHexRef.current, (percent) => {
+          if (!cancelled) setLoadProgress(percent);
+        });
         if (!cancelled && handles) {
           rocsta = handles;
           sceneRef.current = handles;
@@ -280,7 +288,10 @@ export function RocstaCanvas({
     // Raycasting
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let pointerDownPos: { x: number; y: number } | null = null;
+    let pointerDownPos: { x: number; y: number; pointerId: number } | null = null;
+    const activePointers = new Set<number>();
+    let hoverRaf = 0;
+    let pendingHover: { clientX: number; clientY: number } | null = null;
 
     const isEffectivelyVisible = (mesh: THREE.Mesh): boolean => {
       let cur: THREE.Object3D | null = mesh;
@@ -322,8 +333,13 @@ export function RocstaCanvas({
       return (hits[0].object.userData.partKey as string | undefined) ?? null;
     };
 
-    const handlePointerMove = (e: PointerEvent) => {
-      const key = pickPartAt(e.clientX, e.clientY);
+    const processHover = () => {
+      hoverRaf = 0;
+      if (!pendingHover) return;
+      const { clientX, clientY } = pendingHover;
+      pendingHover = null;
+
+      const key = pickPartAt(clientX, clientY);
       if (hoveredKeyRef.current !== key) {
         hoveredKeyRef.current = key;
         rocsta?.highlightPart(key, selectedKeyRef.current);
@@ -331,12 +347,13 @@ export function RocstaCanvas({
       if (key) {
         const rect = container.getBoundingClientRect();
         const spec = VIEWER_3D_PARTS.find((p) => p.key === key);
-        const label = spec ? spec.label[language] || spec.label.es : key;
+        const label = spec ? spec.label[languageRef.current] || spec.label.es : key;
+        const halfTooltip = Math.min(112, rect.width / 2);
         setHoveredInfo({
           key,
           label,
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
+          x: Math.max(halfTooltip, Math.min(clientX - rect.left, rect.width - halfTooltip)),
+          y: clientY - rect.top,
         });
         renderer.domElement.style.cursor = "pointer";
       } else {
@@ -345,15 +362,23 @@ export function RocstaCanvas({
       }
     };
 
+    const handlePointerMove = (e: PointerEvent) => {
+      pendingHover = { clientX: e.clientX, clientY: e.clientY };
+      if (!hoverRaf) hoverRaf = requestAnimationFrame(processHover);
+    };
+
     const handlePointerDown = (e: PointerEvent) => {
-      pointerDownPos = { x: e.clientX, y: e.clientY };
+      activePointers.add(e.pointerId);
+      pointerDownPos =
+        activePointers.size === 1 ? { x: e.clientX, y: e.clientY, pointerId: e.pointerId } : null;
       if (!hoveredKeyRef.current) {
         renderer.domElement.style.cursor = "grabbing";
       }
     };
 
     const handlePointerUp = (e: PointerEvent) => {
-      if (!pointerDownPos) return;
+      activePointers.delete(e.pointerId);
+      if (!pointerDownPos || pointerDownPos.pointerId !== e.pointerId) return;
       const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
       pointerDownPos = null;
       if (dist < 6) {
@@ -363,12 +388,18 @@ export function RocstaCanvas({
     };
 
     const handlePointerLeave = () => {
+      pendingHover = null;
+      if (hoverRaf) {
+        cancelAnimationFrame(hoverRaf);
+        hoverRaf = 0;
+      }
       hoveredKeyRef.current = null;
       rocsta?.highlightPart(null, selectedKeyRef.current);
       setHoveredInfo(null);
     };
 
-    const handlePointerCancel = () => {
+    const handlePointerCancel = (e: PointerEvent) => {
+      activePointers.delete(e.pointerId);
       pointerDownPos = null;
       renderer.domElement.style.cursor = "grab";
     };
@@ -391,12 +422,20 @@ export function RocstaCanvas({
     });
     resizeObserver.observe(container);
 
+    // Pause rendering while the viewport is scrolled out of view
+    let onScreen = true;
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      onScreen = entry?.isIntersecting ?? true;
+    });
+    intersectionObserver.observe(container);
+
     // Animation loop
     let animId = 0;
     const clock = new THREE.Clock();
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
+      if (!onScreen) return;
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
 
@@ -444,9 +483,12 @@ export function RocstaCanvas({
     return () => {
       cancelled = true;
       cancelAnimationFrame(animId);
+      if (hoverRaf) cancelAnimationFrame(hoverRaf);
       sceneRef.current = null;
       setSceneReady(false);
+      setLoadProgress(null);
       resizeObserver.disconnect();
+      intersectionObserver.disconnect();
       controls.removeEventListener("start", stopAutoCamera);
       controls.dispose();
       renderer.domElement.removeEventListener("pointermove", handlePointerMove);
@@ -478,12 +520,16 @@ export function RocstaCanvas({
     <div ref={containerRef} className="relative h-full w-full select-none overflow-hidden">
       {!sceneReady && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-sm text-muted-foreground animate-pulse">
-          {sceneError ? "Error cargando el modelo 3D" : t("viewer.loading")}
+          {sceneError
+            ? t("viewer.loadError")
+            : loadProgress !== null && loadProgress > 0
+              ? `${t("viewer.loading")} ${loadProgress}%`
+              : t("viewer.loading")}
         </div>
       )}
       {hoveredInfo && (
         <div
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-md border border-border bg-card/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-md backdrop-blur-sm whitespace-nowrap"
+          className="pointer-events-none absolute z-20 max-w-56 -translate-x-1/2 -translate-y-full rounded-md border border-border bg-card/95 px-2.5 py-1 text-center text-xs font-semibold text-foreground shadow-md backdrop-blur-sm"
           style={{
             left: hoveredInfo.x,
             top: Math.max(36, hoveredInfo.y - 12),
