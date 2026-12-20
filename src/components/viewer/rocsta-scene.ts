@@ -92,7 +92,7 @@ function createPlateTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-const GLB_PATH = "/Rocsta.glb";
+const GLB_PATH = `${import.meta.env.BASE_URL || "/"}Rocsta.glb`;
 
 const PART_KEYS = [
   "radiator",
@@ -288,7 +288,8 @@ async function buildRocstaSceneFromGlb(initialPaintHex: string): Promise<RocstaS
       for (const mat of bodyXrayMaterials) {
         mat.transparent = enabled;
         mat.opacity = enabled ? 0.35 : ((mat.userData.baseOpacity as number) ?? 1);
-        if (!enabled) mat.depthWrite = true;
+        mat.depthWrite = !enabled;
+        mat.needsUpdate = true;
       }
     },
     highlightPart: (hoveredKey: string | null, selectedKey: string | null) => {
@@ -297,16 +298,19 @@ async function buildRocstaSceneFromGlb(initialPaintHex: string): Promise<RocstaS
       applyHighlights();
     },
     dispose: () => {
+      const textures = new Set<THREE.Texture>();
       root.traverse((child) => {
-        if (child instanceof THREE.Mesh) {
-          child.geometry.dispose();
-          if (Array.isArray(child.material)) {
-            child.material.forEach((m) => m.dispose());
-          } else {
-            child.material.dispose();
+        if (!(child instanceof THREE.Mesh)) return;
+        child.geometry.dispose();
+        const materials = Array.isArray(child.material) ? child.material : [child.material];
+        for (const mat of materials) {
+          for (const value of Object.values(mat)) {
+            if (value instanceof THREE.Texture) textures.add(value);
           }
+          mat.dispose();
         }
       });
+      for (const texture of textures) texture.dispose();
     },
   };
 }

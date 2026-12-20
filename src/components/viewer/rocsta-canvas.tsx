@@ -50,6 +50,10 @@ export function RocstaCanvas({
   const hoodOpenRef = useRef(hoodOpen);
   const engineRunningRef = useRef(engineRunning);
   const engineRef = useRef(engine);
+  const hardtopVisibleRef = useRef(hardtopVisible);
+  const turboVisibleRef = useRef(turboVisible);
+  const xrayEnabledRef = useRef(xrayEnabled);
+  const paintHexRef = useRef(paintHex);
   const selectedKeyRef = useRef(selectedPartKey);
   const hoveredKeyRef = useRef<string | null>(null);
   const onSelectRef = useRef(onSelectPart);
@@ -82,6 +86,7 @@ export function RocstaCanvas({
   useEffect(() => {
     engineRef.current = engine;
     sceneRef.current?.setEngine(engine);
+    sceneRef.current?.setTurbo(turboVisibleRef.current && engine === "R2");
   }, [engine]);
 
   useEffect(() => {
@@ -94,18 +99,22 @@ export function RocstaCanvas({
   }, [onSelectPart]);
 
   useEffect(() => {
+    hardtopVisibleRef.current = hardtopVisible;
     sceneRef.current?.setHardtop(hardtopVisible);
   }, [hardtopVisible]);
 
   useEffect(() => {
-    sceneRef.current?.setTurbo(turboVisible);
+    turboVisibleRef.current = turboVisible;
+    sceneRef.current?.setTurbo(turboVisible && engineRef.current === "R2");
   }, [turboVisible]);
 
   useEffect(() => {
+    xrayEnabledRef.current = xrayEnabled;
     sceneRef.current?.setXray(xrayEnabled);
   }, [xrayEnabled]);
 
   useEffect(() => {
+    paintHexRef.current = paintHex;
     sceneRef.current?.setPaintColor(paintHex);
   }, [paintHex]);
 
@@ -247,16 +256,16 @@ export function RocstaCanvas({
     let cancelled = false;
     (async () => {
       try {
-        const handles = await buildRocstaScene(paintHex);
+        const handles = await buildRocstaScene(paintHexRef.current);
         if (!cancelled && handles) {
           rocsta = handles;
           sceneRef.current = handles;
-          handles.setEngine(engine);
-          handles.setHardtop(hardtopVisible);
-          handles.setTurbo(turboVisible);
-          handles.setXray(xrayEnabled);
-          handles.setPaintColor(paintHex);
-          handles.highlightPart(null, selectedPartKey);
+          handles.setEngine(engineRef.current);
+          handles.setHardtop(hardtopVisibleRef.current);
+          handles.setTurbo(turboVisibleRef.current && engineRef.current === "R2");
+          handles.setXray(xrayEnabledRef.current);
+          handles.setPaintColor(paintHexRef.current);
+          handles.highlightPart(null, selectedKeyRef.current);
           scene.add(handles.root);
           setSceneReady(true);
         }
@@ -273,23 +282,20 @@ export function RocstaCanvas({
     const pointer = new THREE.Vector2();
     let pointerDownPos: { x: number; y: number } | null = null;
 
-    const getInteractiveMeshes = (): THREE.Mesh[] => {
-      const list: THREE.Mesh[] = [];
-      for (const meshes of rocsta?.partMeshes.values() ?? []) {
-        for (const m of meshes) {
-          // Only raycast visible subtrees
-          let visible = true;
-          let cur: THREE.Object3D | null = m;
-          while (cur) {
-            if (!cur.visible) {
-              visible = false;
-              break;
-            }
-            cur = cur.parent;
-          }
-          if (visible) list.push(m);
-        }
+    const isEffectivelyVisible = (mesh: THREE.Mesh): boolean => {
+      let cur: THREE.Object3D | null = mesh;
+      while (cur) {
+        if (!cur.visible) return false;
+        cur = cur.parent;
       }
+      return true;
+    };
+
+    const getVisibleMeshes = (): THREE.Mesh[] => {
+      const list: THREE.Mesh[] = [];
+      rocsta?.root.traverse((child) => {
+        if (child instanceof THREE.Mesh && isEffectivelyVisible(child)) list.push(child);
+      });
       return list;
     };
 
@@ -298,8 +304,21 @@ export function RocstaCanvas({
       pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+      const hits = raycaster.intersectObjects(getVisibleMeshes(), false);
       if (hits.length === 0) return null;
+
+      if (xrayEnabledRef.current) {
+        // In x-ray mode the body is translucent, so pick the first solid part behind it.
+        const partHit = hits.find((hit) => {
+          if (typeof hit.object.userData.partKey !== "string") return false;
+          const mat = (hit.object as THREE.Mesh).material;
+          if (Array.isArray(mat)) return true;
+          return !mat.transparent || mat.opacity >= 0.5;
+        });
+        return (partHit?.object.userData.partKey as string | undefined) ?? null;
+      }
+
+      // Without x-ray, opaque body panels occlude parts behind them.
       return (hits[0].object.userData.partKey as string | undefined) ?? null;
     };
 
@@ -349,9 +368,15 @@ export function RocstaCanvas({
       setHoveredInfo(null);
     };
 
+    const handlePointerCancel = () => {
+      pointerDownPos = null;
+      renderer.domElement.style.cursor = "grab";
+    };
+
     renderer.domElement.addEventListener("pointermove", handlePointerMove);
     renderer.domElement.addEventListener("pointerdown", handlePointerDown);
     renderer.domElement.addEventListener("pointerup", handlePointerUp);
+    renderer.domElement.addEventListener("pointercancel", handlePointerCancel);
     renderer.domElement.addEventListener("pointerleave", handlePointerLeave);
 
     // Resize observer
@@ -427,6 +452,7 @@ export function RocstaCanvas({
       renderer.domElement.removeEventListener("pointermove", handlePointerMove);
       renderer.domElement.removeEventListener("pointerdown", handlePointerDown);
       renderer.domElement.removeEventListener("pointerup", handlePointerUp);
+      renderer.domElement.removeEventListener("pointercancel", handlePointerCancel);
       renderer.domElement.removeEventListener("pointerleave", handlePointerLeave);
       rocsta?.dispose();
       shadowPlaneGeo.dispose();
