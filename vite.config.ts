@@ -50,6 +50,7 @@ export default defineConfig({
             "forum",
             "changelog",
             "gallery",
+            "viewer",
           ].map((page) => ({ path: `/${locale}/${page}${page ? "/" : ""}` })),
         ),
       ],

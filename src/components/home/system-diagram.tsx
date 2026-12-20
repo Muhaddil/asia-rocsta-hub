@@ -1,6 +1,6 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Cog, GitBranch, CircleDot, Disc, Zap, Box } from "lucide-react";
+import { Cog, GitBranch, CircleDot, Disc, Zap, Box, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import type { PartCategory } from "@/data/types";
 import { localePath } from "@/lib/locale-helpers";
@@ -58,9 +58,19 @@ export function SystemDiagram() {
 
   return (
     <section className="mb-12">
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold tracking-tight">{t("home.diagram.title")}</h2>
-        <p className="text-sm text-muted-foreground mt-1">{t("home.diagram.desc")}</p>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight">{t("home.diagram.title")}</h2>
+          <p className="text-sm text-muted-foreground mt-1">{t("home.diagram.desc")}</p>
+        </div>
+        <Link
+          to={localePath("/viewer", language) as "/{-$locale}/viewer/"}
+          className="inline-flex items-center gap-2 rounded-lg border border-rocsta-green/40 bg-rocsta-green/10 px-3.5 py-2 text-xs font-bold text-rocsta-green hover:bg-rocsta-green hover:text-primary-foreground transition-colors"
+        >
+          <Box className="size-3.5" />
+          {t("home.diagram.open3d")}
+          <ArrowRight className="size-3.5" />
+        </Link>
       </div>
 
       <div className="hidden sm:block rounded-2xl border border-border bg-card overflow-hidden shadow-sm">

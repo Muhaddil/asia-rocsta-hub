@@ -21,6 +21,7 @@ import { Route as Char123LocaleChar125GalleryRouteImport } from './routes/{-$loc
 import { Route as Char123LocaleChar125GuidesRouteImport } from './routes/{-$locale}/guides'
 import { Route as Char123LocaleChar125PartsRouteImport } from './routes/{-$locale}/parts'
 import { Route as Char123LocaleChar125ProblemsRouteImport } from './routes/{-$locale}/problems'
+import { Route as Char123LocaleChar125ViewerRouteImport } from './routes/{-$locale}/viewer'
 import { Route as Char123LocaleChar125ManualsIndexRouteImport } from './routes/{-$locale}/manuals/index'
 import { Route as Char123LocaleChar125ManualsAm102RouteImport } from './routes/{-$locale}/manuals/am102'
 
@@ -95,6 +96,12 @@ const Char123LocaleChar125ProblemsRoute =
     path: '/{-$locale}/problems',
     getParentRoute: () => rootRouteImport,
   } as any)
+const Char123LocaleChar125ViewerRoute =
+  Char123LocaleChar125ViewerRouteImport.update({
+    id: '/{-$locale}/viewer',
+    path: '/{-$locale}/viewer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const Char123LocaleChar125ManualsIndexRoute =
   Char123LocaleChar125ManualsIndexRouteImport.update({
     id: '/{-$locale}/manuals/',
@@ -120,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/guides': typeof Char123LocaleChar125GuidesRoute
   '/{-$locale}/parts': typeof Char123LocaleChar125PartsRoute
   '/{-$locale}/problems': typeof Char123LocaleChar125ProblemsRoute
+  '/{-$locale}/viewer': typeof Char123LocaleChar125ViewerRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/manuals/am102': typeof Char123LocaleChar125ManualsAm102Route
   '/{-$locale}/manuals/': typeof Char123LocaleChar125ManualsIndexRoute
@@ -136,6 +144,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/guides': typeof Char123LocaleChar125GuidesRoute
   '/{-$locale}/parts': typeof Char123LocaleChar125PartsRoute
   '/{-$locale}/problems': typeof Char123LocaleChar125ProblemsRoute
+  '/{-$locale}/viewer': typeof Char123LocaleChar125ViewerRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/manuals/am102': typeof Char123LocaleChar125ManualsAm102Route
   '/{-$locale}/manuals': typeof Char123LocaleChar125ManualsIndexRoute
@@ -153,6 +162,7 @@ export interface FileRoutesById {
   '/{-$locale}/guides': typeof Char123LocaleChar125GuidesRoute
   '/{-$locale}/parts': typeof Char123LocaleChar125PartsRoute
   '/{-$locale}/problems': typeof Char123LocaleChar125ProblemsRoute
+  '/{-$locale}/viewer': typeof Char123LocaleChar125ViewerRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/manuals/am102': typeof Char123LocaleChar125ManualsAm102Route
   '/{-$locale}/manuals/': typeof Char123LocaleChar125ManualsIndexRoute
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/guides'
     | '/{-$locale}/parts'
     | '/{-$locale}/problems'
+    | '/{-$locale}/viewer'
     | '/{-$locale}/'
     | '/{-$locale}/manuals/am102'
     | '/{-$locale}/manuals/'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/guides'
     | '/{-$locale}/parts'
     | '/{-$locale}/problems'
+    | '/{-$locale}/viewer'
     | '/{-$locale}'
     | '/{-$locale}/manuals/am102'
     | '/{-$locale}/manuals'
@@ -203,6 +215,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/guides'
     | '/{-$locale}/parts'
     | '/{-$locale}/problems'
+    | '/{-$locale}/viewer'
     | '/{-$locale}/'
     | '/{-$locale}/manuals/am102'
     | '/{-$locale}/manuals/'
@@ -220,6 +233,7 @@ export interface RootRouteChildren {
   Char123LocaleChar125GuidesRoute: typeof Char123LocaleChar125GuidesRoute
   Char123LocaleChar125PartsRoute: typeof Char123LocaleChar125PartsRoute
   Char123LocaleChar125ProblemsRoute: typeof Char123LocaleChar125ProblemsRoute
+  Char123LocaleChar125ViewerRoute: typeof Char123LocaleChar125ViewerRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
   Char123LocaleChar125ManualsAm102Route: typeof Char123LocaleChar125ManualsAm102Route
   Char123LocaleChar125ManualsIndexRoute: typeof Char123LocaleChar125ManualsIndexRoute
@@ -311,6 +325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125ProblemsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/{-$locale}/viewer': {
+      id: '/{-$locale}/viewer'
+      path: '/{-$locale}/viewer'
+      fullPath: '/{-$locale}/viewer'
+      preLoaderRoute: typeof Char123LocaleChar125ViewerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/{-$locale}/manuals/': {
       id: '/{-$locale}/manuals/'
       path: '/{-$locale}/manuals'
@@ -341,6 +362,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char123LocaleChar125GuidesRoute: Char123LocaleChar125GuidesRoute,
   Char123LocaleChar125PartsRoute: Char123LocaleChar125PartsRoute,
   Char123LocaleChar125ProblemsRoute: Char123LocaleChar125ProblemsRoute,
+  Char123LocaleChar125ViewerRoute: Char123LocaleChar125ViewerRoute,
   Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
   Char123LocaleChar125ManualsAm102Route: Char123LocaleChar125ManualsAm102Route,
   Char123LocaleChar125ManualsIndexRoute: Char123LocaleChar125ManualsIndexRoute,

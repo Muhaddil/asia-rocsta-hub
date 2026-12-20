@@ -15,6 +15,7 @@ import {
   MessageSquare,
   MoreHorizontal,
   Camera,
+  Box,
 } from "lucide-react";
 import { useTheme } from "./theme-provider";
 import { useState, useEffect, useMemo, useRef } from "react";
@@ -53,6 +54,7 @@ const PRIMARY_NAV = (t: (key: string) => string) => [
 ];
 
 const SECONDARY_NAV = (t: (key: string) => string) => [
+  { label: t("nav.viewer"), to: "/viewer" },
   { label: t("nav.manuals"), to: "/manuals" },
   { label: t("nav.community"), to: "/community" },
   { label: t("nav.forum"), to: "/forum" },
@@ -350,6 +352,13 @@ export function SiteHeader() {
                         className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
                       >
                         <Camera className="size-4 text-rocsta-accent" /> {t("header.mobileGallery")}
+                      </Link>
+                      <Link
+                        to={lp("/viewer")}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                      >
+                        <Box className="size-4 text-rocsta-accent" /> {t("nav.viewer")}
                       </Link>
                     </div>
                   </div>

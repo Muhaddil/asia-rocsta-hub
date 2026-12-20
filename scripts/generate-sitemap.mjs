@@ -21,6 +21,7 @@ const PAGE_META = {
   "/coming-soon": { changefreq: "monthly", priority: "0.3" },
   "/changelog": { changefreq: "monthly", priority: "0.4" },
   "/gallery": { changefreq: "monthly", priority: "0.5" },
+  "/viewer": { changefreq: "monthly", priority: "0.8" },
 };
 
 const now = new Date().toISOString().split("T")[0];
