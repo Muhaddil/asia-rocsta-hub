@@ -14,39 +14,39 @@ export function SiteFooter() {
   }, []);
   return (
     <footer className="border-t border-border bg-card mt-12">
-      <div className="mx-auto max-w-7xl px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="text-xs text-muted-foreground">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="text-center text-xs text-muted-foreground md:text-left">
           © {mounted ? new Date().getFullYear() : 2026} Asia Rocsta Archive · {t("footer.tagline")}
         </div>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-0">
           <Link
             to={lp("/about")}
-            className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors sm:min-h-9 sm:text-[11px]"
           >
             {t("nav.about")}
           </Link>
           <Link
             to={lp("/coming-soon")}
-            className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors sm:min-h-9 sm:text-[11px]"
           >
             {t("footer.docs")}
           </Link>
           <Link
             to={lp("/coming-soon")}
-            className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors sm:min-h-9 sm:text-[11px]"
           >
             {t("footer.api")}
           </Link>
           <Link
             to={lp("/community")}
-            className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors sm:min-h-9 sm:text-[11px]"
           >
             {t("footer.contribute")}
           </Link>
         </div>
         <Link
           to={lp("/changelog")}
-          className="rounded border border-border/60 bg-muted/40 px-2 py-0.5 text-[11px] font-mono text-muted-foreground/70 hover:bg-muted/60"
+          className="inline-flex min-h-11 items-center rounded border border-border/60 bg-muted/40 px-2.5 text-xs font-mono text-muted-foreground/70 hover:bg-muted/60 sm:min-h-9 sm:text-[11px]"
         >
           v{CURRENT_VERSION}
         </Link>

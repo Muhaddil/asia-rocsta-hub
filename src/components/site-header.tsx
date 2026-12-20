@@ -16,14 +16,22 @@ import {
   MoreHorizontal,
   Camera,
   Box,
+  X,
 } from "lucide-react";
 import { useTheme } from "./theme-provider";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { globalSearch } from "@/data/search";
 import type { SearchResult } from "@/data/types";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { useLanguage, type Language } from "@/components/language-provider";
 import { localePath, stripBase } from "@/lib/locale-helpers";
 
@@ -151,12 +159,19 @@ export function SiteHeader() {
       <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-6 xl:gap-8">
-            <Link to={lp("/")} className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded bg-rocsta-green flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xs">AR</span>
+            <Link
+              to={lp("/")}
+              aria-label="Asia Rocsta Archive"
+              className="flex min-h-11 shrink-0 items-center gap-2 rounded-md"
+            >
+              <div
+                aria-hidden="true"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-rocsta-green"
+              >
+                <span className="text-xs font-bold text-primary-foreground">AR</span>
               </div>
-              <span className="text-lg font-bold tracking-tight uppercase">
-                Rocsta<span className="text-rocsta-accent">Archive</span>
+              <span className="text-base font-bold uppercase tracking-tight max-[359px]:hidden sm:text-lg">
+                Rocsta<span className="hidden text-rocsta-accent sm:inline">Archive</span>
               </span>
             </Link>
             <div className="hidden md:flex items-center gap-3 xl:gap-4 text-sm font-medium text-muted-foreground min-w-0">
@@ -172,10 +187,13 @@ export function SiteHeader() {
               ))}
               <div className="relative" ref={moreRef}>
                 <button
+                  type="button"
+                  aria-expanded={moreOpen}
+                  aria-haspopup="true"
                   onClick={() => setMoreOpen((o) => !o)}
                   className="flex items-center gap-1 hover:text-foreground transition-colors whitespace-nowrap"
                 >
-                  <MoreHorizontal className="size-4" />
+                  <MoreHorizontal className="size-4" aria-hidden="true" />
                   {t("nav.more")}
                 </button>
                 {moreOpen && (
@@ -185,7 +203,7 @@ export function SiteHeader() {
                         key={link.to}
                         to={lp(link.to)}
                         onClick={() => setMoreOpen(false)}
-                        className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+                        className="flex min-h-10 items-center px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -196,13 +214,14 @@ export function SiteHeader() {
             </div>
           </div>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 xl:gap-3">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2 xl:gap-3">
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
               className="relative hidden lg:flex h-9 w-64 xl:w-72 items-center justify-between rounded-md border border-border bg-muted/50 px-3 text-xs text-muted-foreground hover:bg-muted/80 transition-colors"
             >
               <span className="flex items-center gap-2">
-                <Search className="size-4" /> {t("search.placeholder")}
+                <Search className="size-4" aria-hidden="true" /> {t("search.placeholder")}
               </span>
               <kbd className="inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 text-[9px] font-mono font-bold tracking-widest text-muted-foreground">
                 ⌘K
@@ -210,24 +229,26 @@ export function SiteHeader() {
             </button>
 
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
               aria-label={t("header.ariaSearch")}
-              className="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-md border border-border hover:bg-muted transition-colors"
+              className="inline-flex size-11 items-center justify-center rounded-md border border-border transition-colors hover:bg-muted sm:size-9 lg:hidden"
             >
-              <Search className="size-4" />
+              <Search className="size-4" aria-hidden="true" />
             </button>
 
             <button
+              type="button"
               onClick={() => setTheme(resolved === "dark" ? "light" : "dark")}
               aria-label={t("header.ariaTheme")}
-              className="h-9 w-9 inline-flex items-center justify-center rounded-md border border-border hover:bg-muted transition-colors"
+              className="inline-flex size-11 items-center justify-center rounded-md border border-border transition-colors hover:bg-muted sm:size-9"
             >
               {!mounted ? (
                 <div className="size-4" />
               ) : resolved === "dark" ? (
-                <Sun className="size-4" />
+                <Sun className="size-4" aria-hidden="true" />
               ) : (
-                <Moon className="size-4" />
+                <Moon className="size-4" aria-hidden="true" />
               )}
             </button>
 
@@ -241,7 +262,7 @@ export function SiteHeader() {
                 navigate({ to: `/${newLang}${pathWithoutLocale}`, search: true, replace: true });
               }}
               aria-label={t("ui.language")}
-              className="h-9 px-2 rounded-md border border-border bg-background text-xs font-bold uppercase cursor-pointer hover:bg-muted transition-colors"
+              className="h-11 cursor-pointer rounded-md border border-border bg-background px-2 text-base font-bold uppercase transition-colors hover:bg-muted sm:h-9 sm:text-xs"
             >
               <option value="es">ES</option>
               <option value="en">EN</option>
@@ -250,16 +271,19 @@ export function SiteHeader() {
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <button
-                  className="md:hidden h-9 w-9 inline-flex items-center justify-center rounded-md border border-border hover:bg-muted transition-colors"
+                  type="button"
+                  className="inline-flex size-11 items-center justify-center rounded-md border border-border transition-colors hover:bg-muted sm:size-9 md:hidden"
                   aria-label={t("header.ariaMenu")}
                 >
-                  <Menu className="size-4" />
+                  <Menu className="size-4" aria-hidden="true" />
                 </button>
               </SheetTrigger>
               <SheetContent
                 side="right"
-                className="w-[280px] bg-card border-border p-6 flex flex-col justify-between"
+                closeLabel={t("ui.close")}
+                className="flex w-[min(300px,85vw)] flex-col justify-between overflow-y-auto border-border bg-card p-6"
               >
+                <SheetDescription className="sr-only">{t("header.menuDescription")}</SheetDescription>
                 <div className="space-y-6">
                   <SheetHeader className="text-left pb-4 border-b border-border/60">
                     <SheetTitle className="flex items-center gap-2">
@@ -280,21 +304,21 @@ export function SiteHeader() {
                       <Link
                         to={lp("/")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <Home className="size-4 text-rocsta-accent" /> {t("header.mobileHome")}
                       </Link>
                       <Link
                         to={lp("/parts")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <Wrench className="size-4 text-rocsta-accent" /> {t("header.mobileParts")}
                       </Link>
                       <Link
                         to={lp("/compatibility")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <GitCompare className="size-4 text-rocsta-accent" />{" "}
                         {t("header.mobileCompat")}
@@ -302,7 +326,7 @@ export function SiteHeader() {
                       <Link
                         to={lp("/guides")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <BookOpen className="size-4 text-rocsta-accent" />{" "}
                         {t("header.mobileGuides")}
@@ -310,7 +334,7 @@ export function SiteHeader() {
                       <Link
                         to={lp("/problems")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <AlertTriangle className="size-4 text-rocsta-accent" />{" "}
                         {t("header.mobileProblems")}
@@ -318,7 +342,7 @@ export function SiteHeader() {
                       <Link
                         to={lp("/manuals")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <FileText className="size-4 text-rocsta-accent" />{" "}
                         {t("header.mobileManuals")}
@@ -326,7 +350,7 @@ export function SiteHeader() {
                       <Link
                         to={lp("/community")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <Users className="size-4 text-rocsta-accent" />{" "}
                         {t("header.mobileCommunity")}
@@ -334,7 +358,7 @@ export function SiteHeader() {
                       <Link
                         to={lp("/forum")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <MessageSquare className="size-4 text-rocsta-accent" />{" "}
                         {t("header.mobileForum")}
@@ -342,21 +366,21 @@ export function SiteHeader() {
                       <Link
                         to={lp("/about")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <FileText className="size-4 text-rocsta-accent" /> {t("header.mobileAbout")}
                       </Link>
                       <Link
                         to={lp("/gallery")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <Camera className="size-4 text-rocsta-accent" /> {t("header.mobileGallery")}
                       </Link>
                       <Link
                         to={lp("/viewer")}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 py-1.5 hover:text-rocsta-green transition-colors"
+                        className="flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                       >
                         <Box className="size-4 text-rocsta-accent" /> {t("nav.viewer")}
                       </Link>
@@ -374,7 +398,7 @@ export function SiteHeader() {
                           to={lp(cat.to)}
                           search={{ category: cat.tag as any }}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="py-1 hover:text-rocsta-green transition-colors"
+                          className="flex min-h-11 items-center rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                         >
                           {cat.label}
                         </Link>
@@ -383,11 +407,8 @@ export function SiteHeader() {
                   </div>
                 </div>
 
-                <div className="text-[10px] text-muted-foreground font-semibold text-center border-t border-border/40 pt-4">
+                <div className="text-xs text-muted-foreground font-semibold text-center border-t border-border/40 pt-4">
                   Asia Rocsta Archive © {new Date().getFullYear()}
-                  <div className="text-[9px] font-normal text-muted-foreground/60 mt-0.5">
-                    {/* {t("header.tagline")} */}
-                  </div>
                 </div>
               </SheetContent>
             </Sheet>
@@ -396,44 +417,54 @@ export function SiteHeader() {
       </nav>
 
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent className="p-0 max-w-xl border-border bg-card shadow-2xl overflow-hidden sm:rounded-2xl gap-0">
-          <div className="flex items-center border-b border-border/80 px-4 py-3">
-            <Search className="size-4.5 text-muted-foreground shrink-0" />
+        <DialogContent
+          closeLabel={t("ui.close")}
+          className="w-[calc(100%-1.5rem)] max-w-xl gap-0 overflow-hidden border-border bg-card p-0 shadow-2xl sm:rounded-2xl"
+        >
+          <DialogTitle className="sr-only">{t("search.dialogTitle")}</DialogTitle>
+          <DialogDescription className="sr-only">{t("search.dialogDescription")}</DialogDescription>
+          <div className="flex items-center border-b border-border/80 py-2.5 pl-4 pr-14 sm:py-3">
+            <Search className="size-4.5 text-muted-foreground shrink-0" aria-hidden="true" />
             <Input
               type="text"
               autoFocus
               placeholder={t("header.searchDialogPlaceholder")}
+              aria-label={t("header.searchDialogPlaceholder")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="ml-3 h-8 w-full border-0 bg-transparent p-0 text-sm shadow-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:ring-transparent focus-visible:border-0 select-none"
+              className="ml-3 h-10 sm:h-8 w-full border-0 bg-transparent p-0 text-base shadow-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:ring-transparent focus-visible:border-0 sm:text-sm select-none"
             />
             {query && (
               <button
+                type="button"
+                aria-label={t("search.clear")}
                 onClick={() => setQuery("")}
-                className="text-xs text-muted-foreground hover:text-foreground font-bold px-1.5 py-0.5 rounded bg-muted font-mono"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded bg-muted px-2 text-muted-foreground hover:text-foreground sm:min-h-8 sm:min-w-8"
               >
-                ESC
+                <X className="size-4" aria-hidden="true" />
               </button>
             )}
           </div>
 
-          <div className="max-h-[380px] overflow-y-auto py-2">
+          <div className="max-h-[min(380px,60svh)] overflow-y-auto py-2">
             {!query && (
               <div className="px-4 py-2 space-y-2">
-                <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1">
-                  <Sparkles className="size-3 text-rocsta-accent" /> {t("search.suggested")}
+                <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1 sm:text-[10px]">
+                  <Sparkles className="size-3 text-rocsta-accent" aria-hidden="true" />{" "}
+                  {t("search.suggested")}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                   {SUGGESTED_SEARCHES.map((s, idx) => (
                     <button
+                      type="button"
                       key={idx}
                       onClick={() => setQuery(s.term[language] || s.term["es"] || "")}
-                      className="flex items-center justify-between rounded-lg border border-border/40 bg-muted/20 p-2.5 text-left text-xs hover:bg-muted/65 hover:border-rocsta-green/20 transition-all"
+                      className="flex min-h-11 items-center justify-between gap-2 rounded-lg border border-border/40 bg-muted/20 p-2.5 text-left text-[13px] hover:bg-muted/65 hover:border-rocsta-green/20 transition-all sm:text-xs"
                     >
                       <span className="font-semibold text-foreground">
                         {s.term[language] || s.term["es"]}
                       </span>
-                      <span className="text-[9px] font-bold uppercase text-muted-foreground">
+                      <span className="shrink-0 text-[10px] font-bold uppercase text-muted-foreground sm:text-[9px]">
                         {t(s.typeKey)}
                       </span>
                     </button>
@@ -444,15 +475,16 @@ export function SiteHeader() {
 
             {query && (
               <div className="space-y-1 px-2">
-                <div className="px-2 pb-1 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                <div className="px-2 pb-1 text-[11px] font-bold text-muted-foreground uppercase tracking-wider sm:text-[10px]">
                   {t("search.results")} ({results.length})
                 </div>
                 {results.length > 0 ? (
                   results.map((item) => (
                     <button
+                      type="button"
                       key={item.id}
                       onClick={() => handleResultClick(item)}
-                      className="w-full flex items-start gap-3 rounded-lg px-3 py-2.5 text-left text-xs hover:bg-muted/50 transition-colors"
+                      className="w-full min-h-11 flex items-start gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] hover:bg-muted/50 transition-colors sm:text-xs"
                     >
                       <div className="mt-0.5">{getResultIcon(item.type)}</div>
                       <div className="flex-1 min-w-0">
@@ -460,18 +492,18 @@ export function SiteHeader() {
                           <span className="font-extrabold text-foreground truncate">
                             {item.title}
                           </span>
-                          <span className="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border/60">
+                          <span className="shrink-0 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border/60 sm:text-[9px]">
                             {getResultBadgeLabel(item.type)}
                           </span>
                         </div>
-                        <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                        <p className="text-xs text-muted-foreground truncate mt-0.5 sm:text-[11px]">
                           {item.description}
                         </p>
                       </div>
                     </button>
                   ))
                 ) : (
-                  <div className="py-12 text-center text-xs text-muted-foreground">
+                  <div className="py-12 text-center text-[13px] text-muted-foreground sm:text-xs">
                     {t("search.noMatches")} "<strong className="text-foreground">{query}</strong>"
                   </div>
                 )}
@@ -479,9 +511,9 @@ export function SiteHeader() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-border/70 bg-muted/40 px-4 py-2 text-[10px] text-muted-foreground font-semibold">
+          <div className="flex items-center justify-between border-t border-border/70 bg-muted/40 px-4 py-2 text-[11px] text-muted-foreground font-semibold sm:text-[10px]">
             <span className="flex items-center gap-1">{t("search.info")}</span>
-            <kbd className="font-mono text-[9px] px-1 py-0.5 rounded bg-muted border border-border/60">
+            <kbd className="font-mono text-[10px] px-1 py-0.5 rounded bg-muted border border-border/60 sm:text-[9px]">
               {t("search.esc")}
             </kbd>
           </div>

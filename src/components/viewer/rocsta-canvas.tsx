@@ -187,6 +187,7 @@ export function RocstaCanvas({
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.domElement.setAttribute("aria-hidden", "true");
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
@@ -517,9 +518,17 @@ export function RocstaCanvas({
   }, []);
 
   return (
-    <div ref={containerRef} className="relative h-full w-full select-none overflow-hidden">
+    <div
+      ref={containerRef}
+      role="region"
+      aria-label={t("viewer.canvasLabel")}
+      className="relative h-full w-full select-none overflow-hidden"
+    >
       {!sceneReady && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-sm text-muted-foreground animate-pulse">
+        <div
+          role="status"
+          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4 text-center text-sm text-muted-foreground animate-pulse"
+        >
           {sceneError
             ? t("viewer.loadError")
             : loadProgress !== null && loadProgress > 0
@@ -529,6 +538,7 @@ export function RocstaCanvas({
       )}
       {hoveredInfo && (
         <div
+          aria-hidden="true"
           className="pointer-events-none absolute z-20 max-w-56 -translate-x-1/2 -translate-y-full rounded-md border border-border bg-card/95 px-2.5 py-1 text-center text-xs font-semibold text-foreground shadow-md backdrop-blur-sm"
           style={{
             left: hoveredInfo.x,
