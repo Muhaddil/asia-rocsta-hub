@@ -44,6 +44,7 @@ export function RocstaCanvas({
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const threeSceneRef = useRef<THREE.Scene | null>(null);
   const gridRef = useRef<THREE.GridHelper | null>(null);
+  const [sceneReady, setSceneReady] = useState(false);
   const [sceneError, setSceneError] = useState<string | null>(null);
 
   const hoodOpenRef = useRef(hoodOpen);
@@ -257,6 +258,7 @@ export function RocstaCanvas({
           handles.setPaintColor(paintHex);
           handles.highlightPart(null, selectedPartKey);
           scene.add(handles.root);
+          setSceneReady(true);
         }
       } catch (err) {
         if (!cancelled) {
@@ -417,6 +419,8 @@ export function RocstaCanvas({
     return () => {
       cancelled = true;
       cancelAnimationFrame(animId);
+      sceneRef.current = null;
+      setSceneReady(false);
       resizeObserver.disconnect();
       controls.removeEventListener("start", stopAutoCamera);
       controls.dispose();
@@ -446,8 +450,8 @@ export function RocstaCanvas({
 
   return (
     <div ref={containerRef} className="relative h-full w-full select-none overflow-hidden">
-      {!sceneRef.current && (
-        <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground animate-pulse">
+      {!sceneReady && (
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-sm text-muted-foreground animate-pulse">
           {sceneError ? "Error cargando el modelo 3D" : t("viewer.loading")}
         </div>
       )}

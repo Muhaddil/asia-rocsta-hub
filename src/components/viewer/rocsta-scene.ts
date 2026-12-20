@@ -197,6 +197,7 @@ async function buildRocstaSceneFromGlb(initialPaintHex: string): Promise<RocstaS
     if (!(child instanceof THREE.Mesh)) return;
     const key = meshPartKey(child);
     if (!key) return;
+    child.userData.partKey = key;
     const arr = partMeshes.get(key) ?? [];
     arr.push(child);
     partMeshes.set(key, arr);
