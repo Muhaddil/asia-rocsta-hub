@@ -213,7 +213,9 @@ async function buildRocstaSceneFromGlb(initialPaintHex: string): Promise<RocstaS
     seenMat.add(mat);
     const name = child.name.toLowerCase();
     const isBody =
-      /body|cuerpo|paint|pintura|fender|guardabarros|hood|capó|door|puerta|bonnet|carrocer/i.test(name);
+      /body|cuerpo|paint|pintura|fender|guardabarros|hood|capó|door|puerta|bonnet|carrocer/i.test(
+        name,
+      );
     if (isBody) {
       paintMaterials.push(mat);
       bodyXrayMaterials.push(mat);
@@ -284,7 +286,7 @@ async function buildRocstaSceneFromGlb(initialPaintHex: string): Promise<RocstaS
     setXray: (enabled: boolean) => {
       for (const mat of bodyXrayMaterials) {
         mat.transparent = enabled;
-        mat.opacity = enabled ? 0.35 : (mat.userData.baseOpacity as number ?? 1);
+        mat.opacity = enabled ? 0.35 : ((mat.userData.baseOpacity as number) ?? 1);
         if (!enabled) mat.depthWrite = true;
       }
     },

@@ -1,4 +1,4 @@
-export const CURRENT_VERSION = "1.7.1";
+export const CURRENT_VERSION = "1.8.0";
 
 export type Localized = { es: string; en: string; fr?: string; pt?: string; de?: string };
 
@@ -9,6 +9,20 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "1.8.0",
+    date: "2026-12-20",
+    changes: [
+      {
+        es: "Se ha añadido un visor 3D con presets de motor y cámara para explorar los componentes del Rocsta.",
+        en: "Added a 3D viewer with engine and camera presets to explore the Rocsta components.",
+      },
+      {
+        es: "Se ha actualizado la versión del proyecto a la 1.8.0",
+        en: "Bump project version to 1.8.0",
+      },
+    ],
+  },
   {
     version: "1.7.1",
     date: "2026-11-21",
