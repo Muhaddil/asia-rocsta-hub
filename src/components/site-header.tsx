@@ -283,7 +283,9 @@ export function SiteHeader() {
                 closeLabel={t("ui.close")}
                 className="flex w-[min(300px,85vw)] flex-col justify-between overflow-y-auto border-border bg-card p-6"
               >
-                <SheetDescription className="sr-only">{t("header.menuDescription")}</SheetDescription>
+                <SheetDescription className="sr-only">
+                  {t("header.menuDescription")}
+                </SheetDescription>
                 <div className="space-y-6">
                   <SheetHeader className="text-left pb-4 border-b border-border/60">
                     <SheetTitle className="flex items-center gap-2">

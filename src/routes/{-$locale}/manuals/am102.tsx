@@ -425,7 +425,7 @@ function Am102Page() {
                           )}
                         </div>
                         <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-                          {t("manual.section")} {s.code} · {t("manual.page")} {s.start + 1}?
+                          {t("manual.section")} {s.code} · {t("manual.page")} {s.start + 1}–
                           {s.end + 1} · {pageCount} {t("manual.pages")}
                         </p>
                       </div>
@@ -714,8 +714,8 @@ function findRawIndex(raw: string, query: string, normalizedIdx: number): number
 function makeSnippet(raw: string, rawIdx: number, qLen: number): string {
   const start = Math.max(0, rawIdx - 60);
   const end = Math.min(raw.length, rawIdx + qLen + 110);
-  const pre = start > 0 ? "⬦" : "";
-  const post = end < raw.length ? "⬦" : "";
+  const pre = start > 0 ? "…" : "";
+  const post = end < raw.length ? "…" : "";
   return pre + raw.slice(start, end).replace(/\s+/g, " ") + post;
 }
 

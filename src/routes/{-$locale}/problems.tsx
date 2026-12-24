@@ -592,7 +592,7 @@ function ProblemsPage() {
                 >
                   <ThumbsUp className="size-4" />
                   {confirmed.has(selectedProblem.id)
-                    ? `? ${t("problems.confirmed")}`
+                    ? `✓ ${t("problems.confirmed")}`
                     : `${t("problems.confirm")} (${selectedProblem.reports})`}
                 </button>
               </div>

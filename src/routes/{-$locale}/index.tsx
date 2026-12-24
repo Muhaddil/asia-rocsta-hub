@@ -115,7 +115,7 @@ function LocaleIndex() {
   }, []);
 
   const STATS = [
-    { label: t("home.stats.years"), value: "1990?99" },
+    { label: t("home.stats.years"), value: "1990–99" },
     { label: t("home.stats.engines"), value: "2" },
     { label: t("home.stats.markets"), value: "30+" },
     { label: t("home.stats.units"), value: "~77k" },
@@ -203,7 +203,7 @@ function LocaleIndex() {
             className="w-full h-14 rounded-xl border border-border bg-card pl-12 pr-24 text-sm shadow-sm focus:border-rocsta-green focus:outline-none focus:ring-2 focus:ring-rocsta-green/20 transition-all cursor-pointer select-none"
           />
           <kbd className="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center rounded border border-border bg-background px-2 py-1 text-[10px] font-mono text-muted-foreground">
-            ?K
+            ⌘K
           </kbd>
         </div>
       </div>

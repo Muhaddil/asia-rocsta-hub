@@ -208,7 +208,7 @@ function GalleryPage() {
                       Rocsta {e.year} · {e.motor}
                     </div>
                     <div className="text-xs text-muted-foreground mt-0.5">
-                      {e.country && `${e.country} ? `}
+                      {e.country && `${e.country} — `}
                       {e.owner}
                     </div>
                   </div>

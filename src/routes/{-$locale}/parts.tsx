@@ -288,8 +288,8 @@ function PartsPage() {
         if (idx === -1) continue;
         const start = Math.max(0, idx - 60);
         const end = Math.min(doc.text.length, idx + q.length + 110);
-        const pre = start > 0 ? "⬦" : "";
-        const post = end < doc.text.length ? "⬦" : "";
+        const pre = start > 0 ? "…" : "";
+        const post = end < doc.text.length ? "…" : "";
         const snippet = pre + doc.text.slice(start, end).replace(/\s+/g, " ") + post;
         found.push({ page: doc.page, snippet });
         if (found.length >= 10) break;
@@ -510,7 +510,7 @@ function PartsPage() {
                         </span>
                       </TableCell>
                       <TableCell className="px-4 py-4 text-xs text-muted-foreground font-medium max-w-xs truncate">
-                        {part.equiv.length > 0 ? part.equiv.join(", ") : "?"}
+                        {part.equiv.length > 0 ? part.equiv.join(", ") : "—"}
                       </TableCell>
                       <TableCell className="px-4 py-4">
                         <Badge

@@ -120,12 +120,12 @@ function ManualsPage() {
   };
 
   const LANG_LABELS: Record<ManualLanguage, { label: string; flag: string }> = {
-    es: { label: t("manuals.lang.es"), flag: "????" },
-    en: { label: t("manuals.lang.en"), flag: "????" },
-    ko: { label: t("manuals.lang.ko"), flag: "????" },
-    fr: { label: t("manuals.lang.fr"), flag: "????" },
-    de: { label: t("manuals.lang.de"), flag: "????" },
-    pt: { label: t("manuals.lang.pt"), flag: "????" },
+    es: { label: t("manuals.lang.es"), flag: "🇪🇸" },
+    en: { label: t("manuals.lang.en"), flag: "🇬🇧" },
+    ko: { label: t("manuals.lang.ko"), flag: "🇰🇷" },
+    fr: { label: t("manuals.lang.fr"), flag: "🇫🇷" },
+    de: { label: t("manuals.lang.de"), flag: "🇩🇪" },
+    pt: { label: t("manuals.lang.pt"), flag: "🇵🇹" },
   };
 
   const updateSearch = (newParams: Partial<ManualsSearch>) => {
@@ -248,11 +248,11 @@ function ManualsPage() {
                 className="w-full h-9 rounded-md border border-input bg-card px-3 text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-rocsta-green"
               >
                 <option value="">{t("manuals.filter.allLangs")}</option>
-                <option value="es">{t("manuals.lang.es")} ????</option>
-                <option value="en">{t("manuals.lang.en")} ????</option>
-                <option value="ko">{t("manuals.lang.ko")} ????</option>
-                <option value="fr">{t("manuals.lang.fr")} ????</option>
-                <option value="de">{t("manuals.lang.de")} ????</option>
+                <option value="es">{t("manuals.lang.es")} 🇪🇸</option>
+                <option value="en">{t("manuals.lang.en")} 🇬🇧</option>
+                <option value="ko">{t("manuals.lang.ko")} 🇰🇷</option>
+                <option value="fr">{t("manuals.lang.fr")} 🇫🇷</option>
+                <option value="de">{t("manuals.lang.de")} 🇩🇪</option>
               </select>
             </div>
           </div>

@@ -360,8 +360,7 @@
   "header.ariaSearch": "Open search",
   "header.ariaTheme": "Toggle theme",
   "header.ariaMenu": "Menu",
-  "header.menuDescription":
-    "Main navigation, mechanical systems, and community sections.",
+  "header.menuDescription": "Main navigation, mechanical systems, and community sections.",
   "header.badgePart": "Part",
   "header.badgeSwap": "Swap",
   "header.badgeGuide": "Guide",

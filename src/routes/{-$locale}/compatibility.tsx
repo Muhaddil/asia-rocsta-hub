@@ -631,7 +631,7 @@ function CompatibilityPage() {
                 >
                   <ThumbsUp className="size-4" />
                   {confirmed.has(selectedComp.id)
-                    ? `? ${t("comp.confirmed")}`
+                    ? `✓ ${t("comp.confirmed")}`
                     : `${t("comp.confirm")} (${selectedComp.confirmations})`}
                 </button>
               </div>
