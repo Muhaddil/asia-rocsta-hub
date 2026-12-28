@@ -36,9 +36,8 @@ async function OpenJPEG(moduleArg = {}) {
     },
     Module: function (binary) {},
     Instance: function (module, info) {
-      this.exports = (
-        // EMSCRIPTEN_START_ASM
-        function instantiate(Aa) {
+      this.exports = // EMSCRIPTEN_START_ASM
+        (function instantiate(Aa) {
           var a;
           var b = new Uint8Array(123);
           for (var c = 25; c >= 0; --c) {
@@ -45741,12 +45740,11 @@ async function OpenJPEG(moduleArg = {}) {
             };
           }
           return za(Aa);
-        }
-      )(
-        // EMSCRIPTEN_END_ASM
+        })(
+          // EMSCRIPTEN_END_ASM
 
-        info,
-      );
+          info,
+        );
     },
     instantiate: function (binary, info) {
       return {
