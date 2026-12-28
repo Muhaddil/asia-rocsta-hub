@@ -1,4 +1,4 @@
-﻿import { describe, it, expect, afterEach } from "vitest";
+﻿import { describe, it, expect, afterEach } from "vite-plus/test";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { ManualTechData } from "../components/manual/manual-tech-data";
 import { LanguageProvider, type Language } from "../components/language-provider";

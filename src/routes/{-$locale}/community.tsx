@@ -211,7 +211,7 @@ function CommunityPage() {
   const setFormType = (tab: string) => {
     if (!isValidTab(tab)) return;
 
-    navigate({
+    void navigate({
       search: (prev) => ({
         ...prev,
         tab,
@@ -339,14 +339,14 @@ function CommunityPage() {
           tools: guideTools
             .filter((t) => t.name)
             .map((t) => ({
-              name: { [langKey]: t.name } as any,
+              name: { [langKey]: t.name } as Partial<Record<"es" | "en", string>>,
               quantity: t.quantity,
             })),
           steps: guideSteps
             .filter((s) => s.content)
             .map((s) => ({
-              title: { [langKey]: s.title } as any,
-              content: { [langKey]: s.content } as any,
+              title: { [langKey]: s.title } as Partial<Record<"es" | "en", string>>,
+              content: { [langKey]: s.content } as Partial<Record<"es" | "en", string>>,
               images: s.images
                 ? s.images
                     .split(",")
@@ -364,7 +364,7 @@ function CommunityPage() {
           email,
           title: guideData.title,
           description: guideData.description,
-          data: guideData as any,
+          data: guideData,
         });
       } else {
         await api.submit({

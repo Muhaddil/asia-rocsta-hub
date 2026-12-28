@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { communityStats, communityMembers } from "../data/community";
 import { parts } from "../data/parts";
 import { compatibilities } from "../data/compatibility";

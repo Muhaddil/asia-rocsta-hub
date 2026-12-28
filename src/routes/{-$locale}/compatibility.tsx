@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { z } from "zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageShell, Crumbs } from "@/components/page-shell";
@@ -160,7 +160,7 @@ function CompatibilityPage() {
     ogImage: ogImage,
   });
 
-  const { data: compatibilities = [], isLoading: loading } = useQuery({
+  const { data: compatibilities, isLoading: loading } = useQuery({
     queryKey: ["compatibilities"],
     queryFn: async () => {
       const list = await api.getCompatibilities();
@@ -198,38 +198,43 @@ function CompatibilityPage() {
 
   const [selectedComp, setSelectedComp] = useState<Compatibility | null>(null);
 
-  const updateSearch = (newParams: Partial<CompatibilitySearch>) => {
-    navigate({
-      search: (prev) => {
-        const next = { ...prev, ...newParams };
-        Object.keys(next).forEach((key) => {
-          const k = key as keyof CompatibilitySearch;
-          if (next[k] === undefined || next[k] === "") {
-            delete next[k];
-          }
-        });
-        return next;
-      },
-    });
-  };
+  const updateSearch = useCallback(
+    (newParams: Partial<CompatibilitySearch>) => {
+      void navigate({
+        search: (prev) => {
+          const next = { ...prev, ...newParams };
+          Object.keys(next).forEach((key) => {
+            const k = key as keyof CompatibilitySearch;
+            if (next[k] === undefined || next[k] === "") {
+              delete next[k];
+            }
+          });
+          return next;
+        },
+      });
+    },
+    [navigate],
+  );
 
   const currentSearch = searchParams.search || "";
   const currentType = searchParams.type;
   const currentDifficulty = searchParams.difficulty;
 
   const [searchInput, setSearchInput] = useState(currentSearch);
+  const [prevSearchParam, setPrevSearchParam] = useState(searchParams.search);
+  if (searchParams.search !== prevSearchParam) {
+    setPrevSearchParam(searchParams.search);
+    setSearchInput(currentSearch);
+  }
   const debouncedSearch = useDebounce(searchInput, 300);
   useEffect(() => {
     updateSearch({ search: debouncedSearch || undefined });
-  }, [debouncedSearch]);
-  useEffect(() => {
-    setSearchInput(currentSearch);
-  }, [searchParams.search]);
+  }, [debouncedSearch, updateSearch]);
 
   const hasActiveFilters = Boolean(currentSearch || currentType || currentDifficulty);
 
   const clearFilters = () => {
-    navigate({
+    void navigate({
       search: () => ({}),
     });
   };

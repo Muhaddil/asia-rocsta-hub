@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import es from "@/locales/es.json";
 import en from "@/locales/en.json";
 import { DEFAULT_LOCALE, LOCALES, getAlternateHrefs, resolveLocale } from "@/lib/i18n-routing";

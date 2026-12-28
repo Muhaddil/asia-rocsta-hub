@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark" | "system";
 
@@ -10,57 +10,55 @@ type Ctx = {
 
 const ThemeCtx = createContext<Ctx | null>(null);
 
+const themeListeners = new Set<() => void>();
+
+function notifyThemeListeners() {
+  themeListeners.forEach((listener) => listener());
+}
+
+function subscribeTheme(listener: () => void) {
+  themeListeners.add(listener);
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === "rocsta-theme") listener();
+  };
+  media.addEventListener("change", listener);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    themeListeners.delete(listener);
+    media.removeEventListener("change", listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
 function getSystemTheme(): "light" | "dark" {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+function getStoredTheme(): Theme {
+  const stored = localStorage.getItem("rocsta-theme");
+  return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+}
+
+function getResolvedTheme(): "light" | "dark" {
+  const theme = getStoredTheme();
+  return theme === "system" ? getSystemTheme() : theme;
+}
+
+const getServerTheme = (): Theme => "system";
+const getServerResolved = (): "light" | "dark" => "light";
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("system");
-  const [resolved, setResolved] = useState<"light" | "dark">("light");
-
-  useEffect(() => {
-    const stored = localStorage.getItem("rocsta-theme") as Theme | null;
-
-    const initialTheme: Theme =
-      stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
-
-    setThemeState(initialTheme);
-
-    const initialResolved = initialTheme === "system" ? getSystemTheme() : initialTheme;
-
-    setResolved(initialResolved);
-  }, []);
+  const theme = useSyncExternalStore(subscribeTheme, getStoredTheme, getServerTheme);
+  const resolved = useSyncExternalStore(subscribeTheme, getResolvedTheme, getServerResolved);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", resolved === "dark");
   }, [resolved]);
 
-  useEffect(() => {
-    if (theme !== "system") return;
-
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const listener = () => {
-      setResolved(getSystemTheme());
-    };
-
-    media.addEventListener("change", listener);
-
-    return () => {
-      media.removeEventListener("change", listener);
-    };
-  }, [theme]);
-
   const setTheme = (t: Theme) => {
     localStorage.setItem("rocsta-theme", t);
-
-    setThemeState(t);
-
-    if (t === "system") {
-      setResolved(getSystemTheme());
-    } else {
-      setResolved(t);
-    }
+    notifyThemeListeners();
   };
 
   return (

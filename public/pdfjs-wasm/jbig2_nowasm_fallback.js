@@ -36,9 +36,8 @@ async function JBig2(moduleArg = {}) {
     },
     Module: function (binary) {},
     Instance: function (module, info) {
-      this.exports = (
-        // EMSCRIPTEN_START_ASM
-        function instantiate(ha) {
+      this.exports = // EMSCRIPTEN_START_ASM
+        (function instantiate(ha) {
           var a;
           var b = new Uint8Array(123);
           for (var c = 25; c >= 0; --c) {
@@ -22333,12 +22332,11 @@ async function JBig2(moduleArg = {}) {
             };
           }
           return ga(ha);
-        }
-      )(
-        // EMSCRIPTEN_END_ASM
+        })(
+          // EMSCRIPTEN_END_ASM
 
-        info,
-      );
+          info,
+        );
     },
     instantiate: function (binary, info) {
       return {

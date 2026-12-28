@@ -129,7 +129,7 @@ function ManualsPage() {
   };
 
   const updateSearch = (newParams: Partial<ManualsSearch>) => {
-    navigate({
+    void navigate({
       search: (prev) => {
         const next = { ...prev, ...newParams };
         Object.keys(next).forEach((key) => {
@@ -155,7 +155,7 @@ function ManualsPage() {
   const hasActiveFilters = Boolean(currentSearch || currentType || currentLanguage || currentMotor);
 
   const clearFilters = () => {
-    navigate({
+    void navigate({
       search: () => ({}),
     });
   };

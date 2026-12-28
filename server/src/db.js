@@ -263,10 +263,10 @@ function runMigrations() {
   // Migraciones de columnas anteriores
   try {
     db.exec("ALTER TABLE submissions ADD COLUMN data TEXT DEFAULT '{}'");
-  } catch (e) {}
+  } catch {}
   try {
     db.exec("ALTER TABLE submissions ADD COLUMN description TEXT NOT NULL DEFAULT ''");
-  } catch (e) {}
+  } catch {}
 
   // ← Añade esto: recrea la tabla si el CHECK constraint está desactualizado
   const tableInfo = db
@@ -310,36 +310,36 @@ function runMigrations() {
   // Migraciones del foro: columnas de status y user_id
   try {
     db.exec("ALTER TABLE forum_threads ADD COLUMN status TEXT NOT NULL DEFAULT 'approved'");
-  } catch (e) {}
+  } catch {}
   try {
     db.exec(
       "ALTER TABLE forum_threads ADD COLUMN user_id INTEGER REFERENCES forum_users(id) ON DELETE SET NULL",
     );
-  } catch (e) {}
+  } catch {}
   try {
     db.exec(
       "ALTER TABLE forum_threads ADD COLUMN approved_by INTEGER REFERENCES forum_users(id) ON DELETE SET NULL",
     );
-  } catch (e) {}
+  } catch {}
   try {
     db.exec("ALTER TABLE forum_threads ADD COLUMN approved_at TEXT");
-  } catch (e) {}
+  } catch {}
   try {
     db.exec("ALTER TABLE forum_posts ADD COLUMN status TEXT NOT NULL DEFAULT 'approved'");
-  } catch (e) {}
+  } catch {}
   try {
     db.exec(
       "ALTER TABLE forum_posts ADD COLUMN user_id INTEGER REFERENCES forum_users(id) ON DELETE SET NULL",
     );
-  } catch (e) {}
+  } catch {}
   try {
     db.exec(
       "ALTER TABLE forum_posts ADD COLUMN approved_by INTEGER REFERENCES forum_users(id) ON DELETE SET NULL",
     );
-  } catch (e) {}
+  } catch {}
   try {
     db.exec("ALTER TABLE forum_posts ADD COLUMN approved_at TEXT");
-  } catch (e) {}
+  } catch {}
 
   // Crear admin por defecto si no existe
   createDefaultAdmin();

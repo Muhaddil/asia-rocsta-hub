@@ -122,7 +122,7 @@ function GalleryPage() {
   }, [verifiedEntries, currentPage]);
 
   const goToPage = (page: number) => {
-    navigate({ search: { page } });
+    void navigate({ search: { page } });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

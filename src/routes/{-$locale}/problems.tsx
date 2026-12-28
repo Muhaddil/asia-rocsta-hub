@@ -159,7 +159,7 @@ function ProblemsPage() {
     body: t("cat.body"),
   };
 
-  const { data: problems = [], isLoading: loading } = useQuery({
+  const { data: problems, isLoading: loading } = useQuery({
     queryKey: ["problems"],
     queryFn: async () => {
       const list = await api.getProblems();
@@ -197,7 +197,7 @@ function ProblemsPage() {
   };
 
   const updateSearch = (newParams: Partial<ProblemsSearch>) => {
-    navigate({
+    void navigate({
       search: (prev) => {
         const next = { ...prev, ...newParams };
         Object.keys(next).forEach((key) => {
@@ -222,7 +222,7 @@ function ProblemsPage() {
   const hasActiveFilters = Boolean(currentSearch || currentSeverity || currentMotor);
 
   const clearFilters = () => {
-    navigate({
+    void navigate({
       search: () => ({}),
     });
   };

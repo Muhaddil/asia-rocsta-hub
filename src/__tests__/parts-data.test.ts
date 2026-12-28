@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { parts } from "../data/parts";
 import { localize } from "../data/types";
 import type { Part } from "../data/types";

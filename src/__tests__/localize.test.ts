@@ -1,6 +1,5 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { localize } from "../data/types";
-import type { Language } from "@/components/language-provider";
 
 describe("localize", () => {
   const obj = { es: "Hola", en: "Hello" };

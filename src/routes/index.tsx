@@ -62,7 +62,7 @@ function RootIndex() {
   const navigate = useNavigate();
   useEffect(() => {
     const locale = detectLocale();
-    navigate({ to: `/${locale}/`, replace: true });
+    void navigate({ to: `/${locale}/`, replace: true });
   }, [navigate]);
 
   return (

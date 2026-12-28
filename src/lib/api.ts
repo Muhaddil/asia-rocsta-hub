@@ -126,7 +126,7 @@ export interface ApiSubmission {
   email: string;
   title: string;
   description?: string;
-  data?: Record<string, string>;
+  data?: Record<string, unknown>;
 }
 
 export interface ApiForumThread {
@@ -201,20 +201,22 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     throw new ApiError("La API no está configurada en este despliegue", 503);
   }
   const token = getForumToken();
-  const headers: Record<string, string> = {
+  const headers = new Headers({
     "Content-Type": "application/json",
     "bypass-tunnel-reminder": "true",
-  };
+  });
   if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+  if (options?.headers) {
+    new Headers(options.headers).forEach((value, key) => {
+      headers.set(key, value);
+    });
   }
 
   const res = await fetch(`${API_BASE}${path}`, {
     ...options,
-    headers: {
-      ...headers,
-      ...options?.headers,
-    },
+    headers,
   });
 
   if (!res.ok) {
@@ -412,7 +414,7 @@ export const api = {
 
   getForumPending(): Promise<{
     threads: ApiForumThread[];
-    posts: ApiForumPost[] & { thread_title: string }[];
+    posts: (ApiForumPost & { thread_title: string })[];
   }> {
     return request("/api/forum/admin/pending");
   },

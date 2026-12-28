@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import pkg from "../../package.json";
 import reactPdfPkg from "react-pdf/package.json";
 import { CURRENT_VERSION, CHANGELOG } from "@/data/version";

@@ -261,7 +261,7 @@ export function RocstaCanvas({
 
     let rocsta: RocstaSceneHandles | null = null;
     let cancelled = false;
-    (async () => {
+    void (async () => {
       try {
         const handles = await buildRocstaScene(paintHexRef.current, (percent) => {
           if (!cancelled) setLoadProgress(percent);
@@ -514,7 +514,7 @@ export function RocstaCanvas({
       }
     };
     // Initial mount builds scene once; prop updates synchronize via refs & effects
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

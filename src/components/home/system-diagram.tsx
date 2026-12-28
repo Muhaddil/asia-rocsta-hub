@@ -102,7 +102,7 @@ export function SystemDiagram() {
                   onMouseLeave={() => setHovered(null)}
                   onClick={() => go(h.category)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") go(h.category);
+                    if (e.key === "Enter" || e.key === " ") void go(h.category);
                   }}
                   role="button"
                   tabIndex={0}

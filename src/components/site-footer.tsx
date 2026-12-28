@@ -1,22 +1,22 @@
 import { useLanguage } from "@/components/language-provider";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Link } from "@tanstack/react-router";
 import { localePath } from "@/lib/locale-helpers";
 import { CURRENT_VERSION } from "@/data/version";
 
+const emptySubscribe = () => () => {};
+const getCurrentYear = () => new Date().getFullYear();
+const getServerYear = () => 2026;
+
 export function SiteFooter() {
   const { t, language } = useLanguage();
   const lp = (path: string) => localePath(path, language);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const year = useSyncExternalStore(emptySubscribe, getCurrentYear, getServerYear);
   return (
     <footer className="border-t border-border bg-card mt-12">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-center text-xs text-muted-foreground md:text-left">
-          © {mounted ? new Date().getFullYear() : 2026} Asia Rocsta Archive · {t("footer.tagline")}
+          © {year} Asia Rocsta Archive · {t("footer.tagline")}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-0">
           <Link

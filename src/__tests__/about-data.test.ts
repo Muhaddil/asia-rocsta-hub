@@ -1,6 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { aboutSections, aboutHero } from "../data/about";
-import type { AboutFact, AboutInfo, AboutSection, Localized } from "../data/about";
+import type { AboutInfo, AboutSection, Localized } from "../data/about";
 
 describe("about data integrity", () => {
   describe("aboutHero", () => {

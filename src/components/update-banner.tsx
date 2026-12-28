@@ -19,7 +19,7 @@ export function UpdateBanner() {
       action: {
         label: t("version.viewChangelog"),
         onClick: () => {
-          navigate({ to: localePath("/changelog", language) });
+          void navigate({ to: localePath("/changelog", language) });
           dismiss();
         },
       },

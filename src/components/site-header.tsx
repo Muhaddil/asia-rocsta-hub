@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useTheme } from "./theme-provider";
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { globalSearch } from "@/data/search";
 import type { SearchResult } from "@/data/types";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -70,17 +70,20 @@ const SECONDARY_NAV = (t: (key: string) => string) => [
   { label: t("nav.gallery"), to: "/gallery" },
 ];
 
+const emptySubscribe = () => () => {};
+const getClientMounted = () => true;
+const getServerMounted = () => false;
+const getCurrentYear = () => new Date().getFullYear();
+const getServerYear = () => 2026;
+
 export function SiteHeader() {
   const { resolved, setTheme } = useTheme();
   const navigate = useNavigate();
   const { t, language, setLanguage } = useLanguage();
   const lp = (path: string) => localePath(path, language);
 
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(emptySubscribe, getClientMounted, getServerMounted);
+  const currentYear = useSyncExternalStore(emptySubscribe, getCurrentYear, getServerYear);
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -118,7 +121,7 @@ export function SiteHeader() {
   const handleResultClick = (item: SearchResult) => {
     setSearchOpen(false);
     setQuery("");
-    navigate({
+    void navigate({
       to: item.to,
       search: item.params,
     });
@@ -259,7 +262,11 @@ export function SiteHeader() {
                 setLanguage(newLang);
                 const withoutBase = stripBase(window.location.pathname);
                 const pathWithoutLocale = withoutBase.replace(/^\/(es|en)/, "") || "/";
-                navigate({ to: `/${newLang}${pathWithoutLocale}`, search: true, replace: true });
+                void navigate({
+                  to: `/${newLang}${pathWithoutLocale}`,
+                  search: true,
+                  replace: true,
+                });
               }}
               aria-label={t("ui.language")}
               className="h-11 cursor-pointer rounded-md border border-border bg-background px-2 text-base font-bold uppercase transition-colors hover:bg-muted sm:h-9 sm:text-xs"
@@ -398,7 +405,7 @@ export function SiteHeader() {
                         <Link
                           key={i}
                           to={lp(cat.to)}
-                          search={{ category: cat.tag as any }}
+                          search={{ category: cat.tag } as never}
                           onClick={() => setMobileMenuOpen(false)}
                           className="flex min-h-11 items-center rounded-lg px-2 py-2 hover:bg-muted/50 hover:text-rocsta-green transition-colors"
                         >
@@ -410,7 +417,7 @@ export function SiteHeader() {
                 </div>
 
                 <div className="text-xs text-muted-foreground font-semibold text-center border-t border-border/40 pt-4">
-                  Asia Rocsta Archive © {new Date().getFullYear()}
+                  Asia Rocsta Archive © {currentYear}
                 </div>
               </SheetContent>
             </Sheet>

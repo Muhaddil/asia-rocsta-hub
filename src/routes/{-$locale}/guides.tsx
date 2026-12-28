@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { z } from "zod";
 import { useQuery } from "@tanstack/react-query";
 import { useLanguage } from "@/components/language-provider";
@@ -168,7 +168,7 @@ function GuidesPage() {
   const [selectedGuide, setSelectedGuide] = useState<Guide | null>(null);
 
   const {
-    data: guides = staticGuides,
+    data: guides,
     isLoading: loading,
     isError: guidesError,
     refetch: refetchGuides,
@@ -184,38 +184,43 @@ function GuidesPage() {
     refetchOnWindowFocus: true,
   });
 
-  const updateSearch = (newParams: Partial<GuidesSearch>) => {
-    navigate({
-      search: (prev) => {
-        const next = { ...prev, ...newParams };
-        Object.keys(next).forEach((key) => {
-          const k = key as keyof GuidesSearch;
-          if (next[k] === undefined || next[k] === "") {
-            delete next[k];
-          }
-        });
-        return next;
-      },
-    });
-  };
+  const updateSearch = useCallback(
+    (newParams: Partial<GuidesSearch>) => {
+      void navigate({
+        search: (prev) => {
+          const next = { ...prev, ...newParams };
+          Object.keys(next).forEach((key) => {
+            const k = key as keyof GuidesSearch;
+            if (next[k] === undefined || next[k] === "") {
+              delete next[k];
+            }
+          });
+          return next;
+        },
+      });
+    },
+    [navigate],
+  );
 
   const currentSearch = searchParams.search || "";
   const currentMotor = searchParams.motor;
   const currentLevel = searchParams.level;
 
   const [searchInput, setSearchInput] = useState(currentSearch);
+  const [prevSearchParam, setPrevSearchParam] = useState(searchParams.search);
+  if (searchParams.search !== prevSearchParam) {
+    setPrevSearchParam(searchParams.search);
+    setSearchInput(currentSearch);
+  }
   const debouncedSearch = useDebounce(searchInput, 300);
   useEffect(() => {
     updateSearch({ search: debouncedSearch || undefined });
-  }, [debouncedSearch]);
-  useEffect(() => {
-    setSearchInput(currentSearch);
-  }, [searchParams.search]);
+  }, [debouncedSearch, updateSearch]);
 
   const hasActiveFilters = Boolean(currentSearch || currentMotor || currentLevel);
 
   const clearFilters = () => {
-    navigate({
+    void navigate({
       search: () => ({}),
     });
   };

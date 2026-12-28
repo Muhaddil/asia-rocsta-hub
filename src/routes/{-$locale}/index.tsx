@@ -82,7 +82,6 @@ export const Route = createFileRoute("/{-$locale}/")({
 function LocaleIndex() {
   const { t, language } = useLanguage();
   const lp = (path: string) => localePath(path, language);
-  const { locale } = Route.useParams();
   const navigate = useNavigate();
 
   useMetaTags({
@@ -294,7 +293,7 @@ function LocaleIndex() {
                         onKeyDown={(e) => {
                           if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();
-                            navigate({ to: lp("/parts"), search: { search: name } });
+                            void navigate({ to: lp("/parts"), search: { search: name } });
                           }
                         }}
                         tabIndex={0}
@@ -394,7 +393,7 @@ function LocaleIndex() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    navigate({
+                    void navigate({
                       to: lp("/problems"),
                       search: { search: title.substring(0, 15) },
                     });

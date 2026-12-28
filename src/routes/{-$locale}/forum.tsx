@@ -6,7 +6,24 @@ import { useLanguage } from "@/components/language-provider";
 import { useMetaTags } from "@/hooks/use-meta-tags";
 import { useDebouncedSearchParam } from "@/hooks/use-debounced-search-param";
 import { PageShell, Crumbs } from "@/components/page-shell";
-import { api, getForumToken, setForumToken, translateError, type ForumUser } from "@/lib/api";
+import {
+  api,
+  ApiError,
+  getForumToken,
+  setForumToken,
+  translateError,
+  type ForumUser,
+} from "@/lib/api";
+
+function getForumErrorMessage(err: unknown, lang: string, fallback: string): string {
+  if (err instanceof ApiError) {
+    return (err.errorCode && translateError(err.errorCode, lang)) || err.message || fallback;
+  }
+  if (err instanceof Error) {
+    return err.message || fallback;
+  }
+  return fallback;
+}
 import { getMetaTranslation } from "@/lib/meta-translations";
 import { resolveLocale, getAlternateHrefs } from "@/lib/i18n-routing";
 import ogImage from "@/assets/rocsta-hero.jpg";
@@ -217,11 +234,9 @@ function ForumPage() {
       setAuthUsername("");
       setAuthPassword("");
       setAuthDisplayName("");
-      queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
-    } catch (err: any) {
-      setAuthError(
-        translateError((err as any).errorCode, lang) || err.message || t("forum.auth.error"),
-      );
+      void queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
+    } catch (err: unknown) {
+      setAuthError(getForumErrorMessage(err, lang, t("forum.auth.error")));
     } finally {
       setAuthLoading(false);
     }
@@ -235,7 +250,7 @@ function ForumPage() {
     }
     setForumToken(null);
     setForumUser(null);
-    queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
+    void queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
   };
 
   const [newThreadOpen, setNewThreadOpen] = useState(false);
@@ -301,21 +316,19 @@ function ForumPage() {
   });
 
   const createThreadMutation = useMutation({
-    mutationFn: api.createForumThread,
+    mutationFn: (data: Parameters<typeof api.createForumThread>[0]) => api.createForumThread(data),
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
       setNewThreadOpen(false);
       resetNewThreadForm();
       if (data.id) {
-        navigate({
+        void navigate({
           search: (prev) => ({ ...prev, threadId: data.id }),
         });
       }
     },
-    onError: (err: any) => {
-      setCreateThreadError(
-        translateError((err as any).errorCode, lang) || err.message || t("forum.create.error"),
-      );
+    onError: (err: unknown) => {
+      setCreateThreadError(getForumErrorMessage(err, lang, t("forum.create.error")));
     },
   });
 
@@ -328,33 +341,31 @@ function ForumPage() {
       data: { author_name: string; content: string };
     }) => api.createForumPost(threadId, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
-      queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
       setReplyContent("");
       setReplyError("");
     },
-    onError: (err: any) => {
-      setReplyError(
-        translateError((err as any).errorCode, lang) || err.message || t("forum.reply.error"),
-      );
+    onError: (err: unknown) => {
+      setReplyError(getForumErrorMessage(err, lang, t("forum.reply.error")));
     },
   });
 
   const deleteThreadMutation = useMutation({
     mutationFn: (id: number) => api.deleteForumThread(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
-      queryClient.invalidateQueries({ queryKey: ["forum-pending"] });
-      navigate({ search: (prev) => ({ ...prev, threadId: undefined }) });
+      void queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-pending"] });
+      void navigate({ search: (prev) => ({ ...prev, threadId: undefined }) });
     },
   });
 
   const deletePostMutation = useMutation({
     mutationFn: (id: number) => api.deleteForumPost(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
-      queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
-      queryClient.invalidateQueries({ queryKey: ["forum-pending"] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-pending"] });
     },
   });
 
@@ -362,9 +373,9 @@ function ForumPage() {
     mutationFn: ({ id, status }: { id: number; status: "approved" | "rejected" | "pending" }) =>
       api.setForumThreadStatus(id, status),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
-      queryClient.invalidateQueries({ queryKey: ["forum-pending"] });
-      queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-pending"] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
     },
   });
 
@@ -372,23 +383,23 @@ function ForumPage() {
     mutationFn: ({ id, status }: { id: number; status: "approved" | "rejected" | "pending" }) =>
       api.setForumPostStatus(id, status),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
-      queryClient.invalidateQueries({ queryKey: ["forum-pending"] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-pending"] });
     },
   });
 
   const likeThreadMutation = useMutation({
     mutationFn: (threadId: number) => api.likeForumThread(threadId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
-      queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-threads"] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
     },
   });
 
   const likePostMutation = useMutation({
     mutationFn: (postId: number) => api.likeForumPost(postId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
+      void queryClient.invalidateQueries({ queryKey: ["forum-thread", activeThreadId] });
     },
   });
 
@@ -437,7 +448,7 @@ function ForumPage() {
   };
 
   const handleCategorySelect = (category: string | undefined) => {
-    navigate({
+    void navigate({
       search: (prev) => ({
         ...prev,
         category: category || undefined,
@@ -447,7 +458,7 @@ function ForumPage() {
   };
 
   const handleTabChange = (tab: "threads" | "pending") => {
-    navigate({
+    void navigate({
       search: (prev) => ({
         ...prev,
         tab: tab === "threads" ? undefined : tab,
@@ -1247,7 +1258,7 @@ function ForumPage() {
                           {pendingData!.posts.length})
                         </h3>
                         <div className="divide-y divide-border/60 rounded-xl border border-border bg-card overflow-hidden">
-                          {(pendingData!.posts as any[]).map((post) => (
+                          {pendingData!.posts.map((post) => (
                             <div key={post.id} className="p-4 space-y-2 bg-amber-500/[0.02]">
                               <div className="flex items-center justify-between">
                                 <span className="text-[10px] text-muted-foreground font-semibold">
@@ -1366,7 +1377,7 @@ function ForumPage() {
                               if (event.target !== event.currentTarget) return;
                               if (event.key === "Enter" || event.key === " ") {
                                 event.preventDefault();
-                                navigate({
+                                void navigate({
                                   search: (prev) => ({ ...prev, threadId: thread.id }),
                                 });
                               }

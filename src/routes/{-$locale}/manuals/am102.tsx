@@ -155,24 +155,15 @@ function Am102Page() {
     navigate({ search: (prev) => ({ ...prev, motor: m }) });
 
   const textUrl = activeTextUrl;
-  const [corpus, setCorpus] = useState<PageDoc[] | null>(null);
+  const [fetchedCorpus, setFetchedCorpus] = useState<PageDoc[] | null>(null);
   const [corpusLoadedUrl, setCorpusLoadedUrl] = useState<string | null>(null);
   const [corpusError, setCorpusError] = useState(false);
   const [corpusRetry, setCorpusRetry] = useState(0);
 
   useEffect(() => {
-    if (tab !== "search" || corpusLoadedUrl === textUrl) return;
-
-    const cached = corpusCache.get(textUrl);
-    if (cached) {
-      setCorpus(cached);
-      setCorpusLoadedUrl(textUrl);
-      setCorpusError(false);
-      return;
-    }
+    if (tab !== "search" || corpusCache.has(textUrl) || corpusLoadedUrl === textUrl) return;
 
     let alive = true;
-    setCorpusError(false);
     fetch(textUrl)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -181,13 +172,14 @@ function Am102Page() {
       .then((d) => {
         if (alive) {
           corpusCache.set(textUrl, d as PageDoc[]);
-          setCorpus(d as PageDoc[]);
+          setFetchedCorpus(d as PageDoc[]);
           setCorpusLoadedUrl(textUrl);
+          setCorpusError(false);
         }
       })
       .catch(() => {
         if (alive) {
-          setCorpus(null);
+          setFetchedCorpus(null);
           setCorpusError(true);
         }
       });
@@ -196,7 +188,10 @@ function Am102Page() {
     };
   }, [textUrl, tab, corpusLoadedUrl, corpusRetry]);
 
-  const corpusLoading = tab === "search" && !corpusError && corpusLoadedUrl !== textUrl;
+  const cachedCorpus = corpusCache.get(textUrl) ?? null;
+  const corpus = cachedCorpus ?? (corpusLoadedUrl === textUrl ? fetchedCorpus : null);
+  const corpusLoading =
+    tab === "search" && !cachedCorpus && !corpusError && corpusLoadedUrl !== textUrl;
 
   const currentSection = useMemo(
     () => (isExternalPdf ? partsSectionForPage(page) : sectionForPage(page)),
@@ -333,7 +328,7 @@ function Am102Page() {
                   const delta = event.key === "ArrowRight" ? 1 : -1;
                   const next =
                     visibleTabs[(index + delta + visibleTabs.length) % visibleTabs.length];
-                  setTab(next.id);
+                  void setTab(next.id);
                   document.getElementById(`manual-tab-${next.id}`)?.focus();
                 }}
                 className={cn(
@@ -448,7 +443,10 @@ function Am102Page() {
               corpus={corpus}
               loading={corpusLoading}
               error={corpusError}
-              onRetry={() => setCorpusRetry((value) => value + 1)}
+              onRetry={() => {
+                setCorpusError(false);
+                setCorpusRetry((value) => value + 1);
+              }}
               onGoPage={goPage}
               isPartsCatalog={isExternalPdf}
             />

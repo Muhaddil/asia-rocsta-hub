@@ -27,7 +27,7 @@ export function useVersionCheck() {
         // silently ignore — offline or missing file
       }
     }
-    check();
+    void check();
   }, []);
 
   function dismiss() {

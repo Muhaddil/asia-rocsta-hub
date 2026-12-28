@@ -65,8 +65,19 @@ export function GalleryLightbox({ entries, open, initialIndex, onClose }: Galler
   const [isInteracting, setIsInteracting] = useState(false);
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
 
+  const [prevSync, setPrevSync] = useState({ open, initialIndex });
+  if (open !== prevSync.open || initialIndex !== prevSync.initialIndex) {
+    setPrevSync({ open, initialIndex });
+    if (open) {
+      setCurrentIndex(initialIndex);
+    }
+    setView(INITIAL_VIEW);
+  }
+
   const viewRef = useRef(view);
-  viewRef.current = view;
+  useEffect(() => {
+    viewRef.current = view;
+  }, [view]);
 
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinchDist = useRef<number | null>(null);
@@ -80,16 +91,6 @@ export function GalleryLightbox({ entries, open, initialIndex, onClose }: Galler
     }
     return { width: window.innerWidth, height: window.innerHeight };
   }, [container]);
-
-  // Sincroniza el índice cada vez que se abre o cambia la foto inicial.
-  useEffect(() => {
-    if (open) setCurrentIndex(initialIndex);
-  }, [open, initialIndex]);
-
-  // Reinicia el zoom al cambiar de foto.
-  useEffect(() => {
-    setView(INITIAL_VIEW);
-  }, [currentIndex, open]);
 
   // Precarga las fotos vecinas.
   useEffect(() => {
@@ -115,10 +116,12 @@ export function GalleryLightbox({ entries, open, initialIndex, onClose }: Galler
 
   const goToPrev = useCallback(() => {
     setCurrentIndex((i) => Math.max(0, i - 1));
+    setView(INITIAL_VIEW);
   }, []);
 
   const goToNext = useCallback(() => {
     setCurrentIndex((i) => Math.min(entries.length - 1, i + 1));
+    setView(INITIAL_VIEW);
   }, [entries.length]);
 
   // Rueda del ratón: listener nativo no pasivo para poder usar preventDefault.

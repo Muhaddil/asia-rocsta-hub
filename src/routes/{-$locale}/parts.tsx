@@ -143,7 +143,7 @@ function PartsPage() {
     ogImage: ogImage,
   });
 
-  const { data: parts = staticParts, isLoading: loading } = useQuery({
+  const { data: parts, isLoading: loading } = useQuery({
     queryKey: ["parts"],
     queryFn: async () => {
       const apiParts = await api.getParts();
@@ -177,20 +177,23 @@ function PartsPage() {
 
   const [selectedPart, setSelectedPart] = useState<Part | null>(null);
 
-  const updateSearch = (newParams: Partial<PartsSearch>) => {
-    navigate({
-      search: (prev) => {
-        const next = { ...prev, ...newParams };
-        Object.keys(next).forEach((key) => {
-          const k = key as keyof PartsSearch;
-          if (next[k] === undefined || next[k] === "") {
-            delete next[k];
-          }
-        });
-        return next;
-      },
-    });
-  };
+  const updateSearch = useCallback(
+    (newParams: Partial<PartsSearch>) => {
+      void navigate({
+        search: (prev) => {
+          const next = { ...prev, ...newParams };
+          Object.keys(next).forEach((key) => {
+            const k = key as keyof PartsSearch;
+            if (next[k] === undefined || next[k] === "") {
+              delete next[k];
+            }
+          });
+          return next;
+        },
+      });
+    },
+    [navigate],
+  );
 
   const currentCategory = searchParams.category;
   const currentSearch = searchParams.search || "";
@@ -198,20 +201,22 @@ function PartsPage() {
   const currentStatus = searchParams.status;
 
   const [searchInput, setSearchInput] = useState(currentSearch);
+  const [prevSearchParam, setPrevSearchParam] = useState(searchParams.search);
+  if (searchParams.search !== prevSearchParam) {
+    setPrevSearchParam(searchParams.search);
+    setSearchInput(currentSearch);
+  }
   const debouncedSearch = useDebounce(searchInput, 300);
   useEffect(() => {
     updateSearch({ search: debouncedSearch || undefined });
-  }, [debouncedSearch]);
-  useEffect(() => {
-    setSearchInput(currentSearch);
-  }, [searchParams.search]);
+  }, [debouncedSearch, updateSearch]);
 
   const hasActiveFilters = Boolean(
     currentCategory || currentSearch || currentMotor || currentStatus,
   );
 
   const clearFilters = () => {
-    navigate({
+    void navigate({
       search: () => ({}),
     });
   };
@@ -307,11 +312,12 @@ function PartsPage() {
     if (currentSearch && filteredParts.length === 0) {
       const timer = setTimeout(() => searchOcrCorpus(currentSearch), 400);
       return () => clearTimeout(timer);
-    } else {
-      setOcrMatches([]);
-      setOcrSearched(null);
     }
   }, [currentSearch, filteredParts.length, searchOcrCorpus]);
+
+  const ocrActive = Boolean(currentSearch && filteredParts.length === 0);
+  const visibleOcrMatches = ocrActive ? ocrMatches : [];
+  const visibleOcrSearched = ocrActive ? ocrSearched : null;
 
   return (
     <PageShell>
@@ -559,62 +565,58 @@ function PartsPage() {
           </div>
         </div>
 
-        {currentSearch &&
-          filteredParts.length === 0 &&
-          (ocrLoading || ocrMatches.length > 0 || ocrSearched) && (
-            <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
-              <div className="px-4 py-3 bg-muted/40 border-b border-border flex items-center gap-2">
-                <FileText className="size-4 text-rocsta-accent" />
-                <span className="text-xs font-extrabold text-foreground">
-                  {t("parts.ocrFallback.title")}
-                </span>
-                {ocrLoading && <Loader2 className="size-3.5 animate-spin text-muted-foreground" />}
-              </div>
-              <div className="p-4">
-                {ocrLoading ? (
-                  <p className="text-xs text-muted-foreground flex items-center gap-2">
-                    <Loader2 className="size-3.5 animate-spin" /> {t("parts.ocrFallback.searching")}
-                  </p>
-                ) : ocrMatches.length > 0 ? (
-                  <div className="space-y-2">
-                    <p className="text-xs text-muted-foreground mb-3">
-                      {t("parts.ocrFallback.found", { count: ocrMatches.length })}
-                    </p>
-                    <ul className="space-y-2">
-                      {ocrMatches.map((m) => (
-                        <li key={m.page}>
-                          <Link
-                            to={lp("/manuals/am102")}
-                            search={{
-                              tab: "reader",
-                              page: m.page,
-                              pdf: "manual/am102-parts.pdf",
-                              q: currentSearch,
-                            }}
-                            className="block rounded-lg border border-border bg-muted/30 p-3 text-left transition-all hover:border-rocsta-green/40 hover:shadow-sm group"
-                          >
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="font-mono text-[11px] font-extrabold text-rocsta-green">
-                                {t("manual.page")} {m.page + 1}
-                              </span>
-                              <ExternalLink className="size-3 text-muted-foreground group-hover:text-rocsta-green transition-colors" />
-                            </div>
-                            <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                              {m.snippet}
-                            </p>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : ocrSearched ? (
-                  <p className="text-xs text-muted-foreground">
-                    {t("parts.ocrFallback.noResults")}
-                  </p>
-                ) : null}
-              </div>
+        {ocrActive && (ocrLoading || visibleOcrMatches.length > 0 || visibleOcrSearched) && (
+          <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
+            <div className="px-4 py-3 bg-muted/40 border-b border-border flex items-center gap-2">
+              <FileText className="size-4 text-rocsta-accent" />
+              <span className="text-xs font-extrabold text-foreground">
+                {t("parts.ocrFallback.title")}
+              </span>
+              {ocrLoading && <Loader2 className="size-3.5 animate-spin text-muted-foreground" />}
             </div>
-          )}
+            <div className="p-4">
+              {ocrLoading ? (
+                <p className="text-xs text-muted-foreground flex items-center gap-2">
+                  <Loader2 className="size-3.5 animate-spin" /> {t("parts.ocrFallback.searching")}
+                </p>
+              ) : visibleOcrMatches.length > 0 ? (
+                <div className="space-y-2">
+                  <p className="text-xs text-muted-foreground mb-3">
+                    {t("parts.ocrFallback.found", { count: visibleOcrMatches.length })}
+                  </p>
+                  <ul className="space-y-2">
+                    {visibleOcrMatches.map((m) => (
+                      <li key={m.page}>
+                        <Link
+                          to={lp("/manuals/am102")}
+                          search={{
+                            tab: "reader",
+                            page: m.page,
+                            pdf: "manual/am102-parts.pdf",
+                            q: currentSearch,
+                          }}
+                          className="block rounded-lg border border-border bg-muted/30 p-3 text-left transition-all hover:border-rocsta-green/40 hover:shadow-sm group"
+                        >
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="font-mono text-[11px] font-extrabold text-rocsta-green">
+                              {t("manual.page")} {m.page + 1}
+                            </span>
+                            <ExternalLink className="size-3 text-muted-foreground group-hover:text-rocsta-green transition-colors" />
+                          </div>
+                          <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                            {m.snippet}
+                          </p>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : visibleOcrSearched ? (
+                <p className="text-xs text-muted-foreground">{t("parts.ocrFallback.noResults")}</p>
+              ) : null}
+            </div>
+          </div>
+        )}
       </div>
 
       <Dialog open={selectedPart !== null} onOpenChange={(open) => !open && setSelectedPart(null)}>

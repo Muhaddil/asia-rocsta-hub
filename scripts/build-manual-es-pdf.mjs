@@ -65,8 +65,6 @@ function wrapLines(font, text, maxWidth) {
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const maxWidth = PAGE_WIDTH - MARGIN * 2;
-  const maxHeight = PAGE_HEIGHT - MARGIN * 2 - HEADER_GAP;
-  const linesPerPage = Math.floor(maxHeight / LINE_HEIGHT);
 
   for (const entry of corpus) {
     const page = entry.page;

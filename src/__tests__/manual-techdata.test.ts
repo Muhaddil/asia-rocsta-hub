@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { AM102_TECH_DATA } from "../data/manual/am102-techdata";
 import { localize, type LocalizedString } from "../data/types";
 
@@ -36,14 +36,17 @@ describe("AM102 technical data", () => {
   });
 
   it("localizes table titles", () => {
+    expect(AM102_TECH_DATA.length).toBeGreaterThan(0);
     for (const table of AM102_TECH_DATA) {
       expectLocalized(table.title, `table ${table.id}`);
     }
   });
 
   it("localizes table notes", () => {
-    for (const table of AM102_TECH_DATA) {
-      if (table.note) expectLocalized(table.note, `table ${table.id} note`);
+    const noted = AM102_TECH_DATA.filter((table) => table.note);
+    expect(noted.length).toBeGreaterThan(0);
+    for (const table of noted) {
+      expectLocalized(table.note!, `table ${table.id} note`);
     }
   });
 
@@ -73,14 +76,22 @@ describe("AM102 technical data", () => {
   });
 
   it("localizes every textual value for both languages", () => {
+    const localizedFields: { value: LocalizedString; context: string }[] = [];
     for (const table of AM102_TECH_DATA) {
       for (const row of table.rows) {
         for (const field of [row.value, row.r2, row.f8]) {
           if (typeof field === "object" && field !== null) {
-            expectLocalized(field, `table ${table.id} / ${localize(row.label, "en")}`);
+            localizedFields.push({
+              value: field,
+              context: `table ${table.id} / ${localize(row.label, "en")}`,
+            });
           }
         }
       }
+    }
+    expect(localizedFields.length).toBeGreaterThan(0);
+    for (const { value, context } of localizedFields) {
+      expectLocalized(value, context);
     }
   });
 });

@@ -176,7 +176,7 @@ function forumAuth(req, res, next) {
     } else {
       req.forumUser = null;
     }
-  } catch (e) {
+  } catch {
     req.forumUser = null;
   }
   next();
